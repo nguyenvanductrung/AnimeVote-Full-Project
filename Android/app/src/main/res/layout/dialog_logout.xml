@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/logoutDialogRoot" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="24dp">
+    <TextView android:id="@+id/tvDialogTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_089" android:gravity="center" />
+    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+    <TextView android:id="@+id/tvDialogMessage" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_090" android:gravity="center" />
+    <Space android:layout_width="match_parent" android:layout_height="24dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/btnCancelLogout" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvSecondaryButton" android:text="@string/av_text_091" android:layout_weight="1" android:layout_marginEnd="6dp" />
+        <android.widget.Button android:id="@+id/btnConfirmLogout" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_086" android:layout_weight="1" android:layout_marginStart="6dp" />
+    </LinearLayout>
+</LinearLayout>

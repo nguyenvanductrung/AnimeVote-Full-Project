@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cvAnime" android:layout_width="156dp" android:layout_height="match_parent"
+    android:layout_marginEnd="12dp" android:orientation="vertical">
+    <ImageView android:id="@+id/imgAnimePoster" android:layout_width="match_parent"
+        android:layout_height="150dp" android:src="@drawable/editorial_cover_0"
+        android:background="@drawable/bg_banner" android:clipToOutline="true"
+        android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tvAnimeName" style="@style/AvHeading"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:maxLines="1" android:ellipsize="end" tools:text="Anime" />
+    <TextView android:id="@+id/tvAnimeYear" style="@style/AvMuted"
+        android:layout_width="match_parent" android:layout_height="wrap_content" tools:text="Anime" />
+    <TextView android:id="@+id/tvAnimeInfo" style="@style/AvLink"
+        android:layout_width="match_parent" android:layout_height="wrap_content" tools:text="Xem bình chọn" />
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cvOrder" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp" android:layout_marginBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/tvOrderId" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvHeading" android:layout_weight="1" tools:text="Đơn #0001" />
+        <TextView android:id="@+id/tvOrderStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/AvLink" tools:text="Đang xử lý" />
+    </LinearLayout>
+    <Space android:layout_width="match_parent" android:layout_height="8dp" />
+    <TextView android:id="@+id/tvOrderProduct" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvBody" tools:text="Sticker One Piece × 2" />
+    <TextView android:id="@+id/tvOrderDate" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" tools:text="26/11/2026" />
+    <TextView android:id="@+id/tvOrderTotal" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" tools:text="30.000 đ" android:layout_marginTop="8dp" />
+</LinearLayout>

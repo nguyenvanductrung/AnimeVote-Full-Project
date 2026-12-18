@@ -1,0 +1,12 @@
+test_bad_body_unknown (test_service.TestService.test_bad_body_unknown) ... ok
+test_orders_price_isolation (test_service.TestService.test_orders_price_isolation) ... ok
+test_password_logout (test_service.TestService.test_password_logout) ... ok
+test_profile_address (test_service.TestService.test_profile_address) ... ok
+test_register_login_errors (test_service.TestService.test_register_login_errors) ... ok
+test_seed_health_restart (test_service.TestService.test_seed_health_restart) ... ok
+test_votes_shared_private_history (test_service.TestService.test_votes_shared_private_history) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.769s
+
+OK

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/voteRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvVoteTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_044" android:layout_marginBottom="8dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_045" />
+        <Space android:layout_width="match_parent" android:layout_height="18dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_046" />
+            <Space android:layout_width="match_parent" android:layout_height="8dp" />
+            <EditText android:id="@+id/edtSearchAnime" style="@style/AvInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/search_anime" android:inputType="text"
+                android:imeOptions="actionSearch" android:maxLines="1" />
+            <Space android:layout_width="match_parent" android:layout_height="8dp" />
+            <Spinner android:id="@+id/spAnime" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_edit_text" android:paddingStart="12dp" android:paddingEnd="12dp" android:spinnerMode="dropdown" android:contentDescription="@string/av_text_047" />
+            <LinearLayout android:id="@+id/votePreview" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+                <ImageView android:id="@+id/imgVotePoster" android:layout_width="88dp"
+                    android:layout_height="112dp" android:background="@drawable/bg_banner"
+                    android:clipToOutline="true" android:scaleType="centerCrop"
+                    android:src="@drawable/editorial_rooftop" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView android:id="@+id/tvVoteSelection" style="@style/AvHeading"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <TextView style="@style/AvMuted" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:text="@string/illustration_label" />
+                </LinearLayout>
+            </LinearLayout>
+            <Space android:layout_width="match_parent" android:layout_height="12dp" />
+            <android.widget.Button android:id="@+id/btnVote" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_032" />
+            <ProgressBar android:id="@+id/pbVote" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:visibility="gone" />
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="20dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvHeading" android:text="@string/av_text_048" android:layout_weight="1" />
+            <android.widget.Button android:id="@+id/btnRefresh" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/AvSecondaryButton" android:text="@string/av_text_049" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvResults" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_050" android:layout_marginTop="8dp" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvVoteResults" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" tools:listitem="@layout/item_vote_result" tools:itemCount="3" />
+    </LinearLayout>
+</ScrollView>

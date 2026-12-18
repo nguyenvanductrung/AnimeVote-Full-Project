@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/shippingAddressRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="20dp">
+            <ImageButton android:id="@+id/ibtnBack" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/av_text_011" android:padding="12dp" />
+            <TextView android:id="@+id/tvScreenTitle" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_066" android:layout_weight="1" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvRecipientNameLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_067" android:labelFor="@+id/edtRecipientName" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtRecipientName" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_068" android:inputType="textPersonName" android:autofillHints="name" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvPhoneLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_069" android:labelFor="@+id/edtPhone" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtPhone" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_070" android:inputType="phone" android:autofillHints="phone" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvProvinceLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_071" android:labelFor="@+id/edtProvince" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtProvince" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_072" android:inputType="text" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvDistrictLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_073" android:labelFor="@+id/edtDistrict" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtDistrict" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_074" android:inputType="text" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvWardLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_075" android:labelFor="@+id/edtWard" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtWard" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_076" android:inputType="text" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvAddressDetailLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_077" android:labelFor="@+id/edtAddressDetail" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtAddressDetail" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_078" android:inputType="textPostalAddress" android:autofillHints="postalAddress" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <CheckBox android:id="@+id/cbDefaultAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/av_text_079" android:textColor="@color/text_primary" />
+        <Space android:layout_width="match_parent" android:layout_height="12dp" />
+        <android.widget.Button android:id="@+id/btnSaveAddress" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_080" />
+    </LinearLayout>
+</ScrollView>

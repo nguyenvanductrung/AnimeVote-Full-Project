@@ -1,0 +1,14 @@
+<resources>
+    <string name="editorial_caption">Khám phá danh sách và chọn phim để bình chọn. Hình ảnh minh họa.</string>
+    <string name="decrease_quantity">Giảm số lượng</string>
+    <string name="increase_quantity">Tăng số lượng</string>
+    <string name="search_anime">Tìm tên anime</string>
+    <string name="illustration_label">Hình minh họa</string>
+    <string name="show_password">Hiện mật khẩu</string>
+    <string name="hide_password">Ẩn mật khẩu</string>
+    <string name="retry">Thử lại</string>
+    <string name="load_error">Không tải được dữ liệu</string>
+    <string name="load_error_detail">Kiểm tra kết nối và thử lại.</string>
+    <string name="no_products">Không tìm thấy sản phẩm phù hợp.</string>
+    <string name="merch_caption">Sticker và móc khóa dành cho người yêu anime. Ảnh minh họa.</string>
+</resources>

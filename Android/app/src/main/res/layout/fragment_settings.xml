@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/settingsRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvSettingsTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_034" android:layout_marginBottom="8dp" />
+        <Space android:layout_width="match_parent" android:layout_height="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:id="@+id/imgAvatar" android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ic_profile" android:importantForAccessibility="no" android:scaleType="fitCenter" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
+                    <TextView android:id="@+id/tvUserName" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" android:text="@string/av_text_081" />
+                    <TextView android:id="@+id/tvUserEmail" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_082" />
+                </LinearLayout>
+            </LinearLayout>
+            <Space android:layout_width="match_parent" android:layout_height="12dp" />
+            <android.widget.Button android:id="@+id/btnProfile" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMenuButton" android:text="@string/av_text_083" />
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="20dp" />
+        <TextView android:id="@+id/tvAccountSection" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" android:text="@string/av_text_084" />
+        <Space android:layout_width="match_parent" android:layout_height="8dp" />
+        <android.widget.Button android:id="@+id/btnChangePassword" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMenuButton" android:text="@string/av_text_022" />
+        <Space android:layout_width="match_parent" android:layout_height="8dp" />
+        <android.widget.Button android:id="@+id/btnShippingAddress" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMenuButton" android:text="@string/av_text_066" />
+        <Space android:layout_width="match_parent" android:layout_height="8dp" />
+        <android.widget.Button android:id="@+id/btnMyOrders" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMenuButton" android:text="@string/av_text_055" />
+        <Space android:layout_width="match_parent" android:layout_height="8dp" />
+        <android.widget.Button android:id="@+id/btnVoteHistory" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMenuButton" android:text="@string/av_text_085" />
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+        <android.widget.Button android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvSecondaryButton" android:text="@string/av_text_086" android:textColor="@color/error" />
+    </LinearLayout>
+</ScrollView>

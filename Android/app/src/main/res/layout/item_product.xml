@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cvProduct" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical"
+    android:layout_margin="5dp" android:padding="10dp" android:background="@drawable/bg_card">
+    <ImageView android:id="@+id/imgProduct" android:layout_width="match_parent"
+        android:layout_height="144dp" android:src="@drawable/merch_studio_0"
+        android:background="@drawable/bg_banner" android:clipToOutline="true"
+        android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/tvProductCategory" style="@style/AvMuted"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" tools:text="Móc khóa" />
+    <TextView android:id="@+id/tvProductName" style="@style/AvHeading"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minLines="2" android:maxLines="2" android:ellipsize="end" tools:text="Sản phẩm anime" />
+    <TextView android:id="@+id/tvProductPrice" style="@style/AvLink"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" tools:text="35.000 đ" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:orientation="horizontal" android:layout_marginTop="6dp">
+        <Button android:id="@+id/btnDecrease" style="@style/AvChipButton"
+            android:layout_width="48dp" android:layout_height="48dp" android:text="@string/av_text_097"
+            android:contentDescription="@string/decrease_quantity" />
+        <TextView android:id="@+id/tvQuantity" style="@style/AvBody"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" tools:text="1" />
+        <Button android:id="@+id/btnIncrease" style="@style/AvChipButton"
+            android:layout_width="48dp" android:layout_height="48dp" android:text="@string/av_text_098"
+            android:contentDescription="@string/increase_quantity" />
+    </LinearLayout>
+    <Button android:id="@+id/btnOrder" style="@style/AvPrimaryButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/av_text_099" />
+</LinearLayout>

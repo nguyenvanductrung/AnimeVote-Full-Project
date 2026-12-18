@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/llBottomNavigation" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@color/white" android:padding="4dp" android:elevation="4dp">
+    <android.widget.Button android:id="@+id/btnNavHome" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvNavButton" android:text="@string/av_text_031" android:layout_weight="1" android:drawableTop="@drawable/ic_home" />
+    <android.widget.Button android:id="@+id/btnNavVote" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvNavButton" android:text="@string/av_text_032" android:layout_weight="1" android:drawableTop="@drawable/ic_vote" />
+    <android.widget.Button android:id="@+id/btnNavShop" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvNavButton" android:text="@string/av_text_033" android:layout_weight="1" android:drawableTop="@drawable/ic_shop" />
+    <android.widget.Button android:id="@+id/btnNavSettings" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvNavButton" android:text="@string/av_text_034" android:layout_weight="1" android:drawableTop="@drawable/ic_settings" />
+</LinearLayout>

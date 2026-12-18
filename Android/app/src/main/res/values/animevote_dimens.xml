@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <dimen name="av_space_small">8dp</dimen>
+    <dimen name="av_space_medium">16dp</dimen>
+    <dimen name="av_space_large">24dp</dimen>
+    <dimen name="av_radius">12dp</dimen>
+    <dimen name="av_control_height">52dp</dimen>
+    <dimen name="av_page_margin">20dp</dimen>
+    <dimen name="av_radius_large">20dp</dimen>
+    <dimen name="av_space_section">24dp</dimen>
+</resources>

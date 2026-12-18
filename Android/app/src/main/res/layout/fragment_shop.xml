@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/shopRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background" android:padding="20dp">
+    <TextView android:id="@+id/tvShopTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_056" android:layout_marginBottom="8dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/merch_caption" />
+    <Space android:layout_width="match_parent" android:layout_height="14dp" />
+    <EditText android:id="@+id/edtSearchProduct" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_058" android:inputType="text" android:imeOptions="actionSearch" android:maxLines="1" />
+    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/btnFilterAll" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_059" android:layout_weight="1" android:layout_marginEnd="4dp" />
+        <android.widget.Button android:id="@+id/btnFilterSticker" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_060" android:layout_weight="1" android:layout_marginEnd="4dp" />
+        <android.widget.Button android:id="@+id/btnFilterKeychain" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_061" android:layout_weight="1" android:layout_marginEnd="4dp" />
+    </LinearLayout>
+    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+    <ProgressBar android:id="@+id/pbProducts" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:visibility="gone" />
+    <TextView android:id="@+id/tvNoProducts" style="@style/AvMuted"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="24dp" android:visibility="gone"
+        android:text="@string/no_products" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProducts" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="8dp" tools:listitem="@layout/item_product" tools:itemCount="4" />
+    <android.widget.Button android:id="@+id/btnMyOrders" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_055" />
+</LinearLayout>

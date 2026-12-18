@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/loginRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <ImageView android:id="@+id/imgLogo" android:layout_width="match_parent" android:layout_height="180dp" android:src="@drawable/editorial_rooftop" android:background="@drawable/bg_banner" android:clipToOutline="true" android:contentDescription="@string/av_text_001" android:importantForAccessibility="auto" android:scaleType="centerCrop" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/tvAppName" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_002" android:gravity="center" android:layout_marginTop="16dp" />
+        <TextView android:id="@+id/tvLoginTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_003" android:gravity="center" android:layout_marginTop="24dp" />
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+        <TextView android:id="@+id/tvEmailLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_004" android:labelFor="@+id/edtEmail" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtEmail" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_005" android:inputType="textEmailAddress" android:autofillHints="emailAddress" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvPasswordLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_006" android:labelFor="@+id/edtPassword" android:layout_marginBottom="6dp" />
+        <com.example.animevote.PasswordEditText android:id="@+id/edtPassword" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_007" android:inputType="textPassword" android:autofillHints="password" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvForgotPassword" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLink" android:text="@string/av_text_008" android:gravity="end|center_vertical" android:minHeight="48dp" android:clickable="true" android:focusable="true" />
+        <android.widget.Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_003" />
+        <Space android:layout_width="match_parent" android:layout_height="20dp" />
+        <LinearLayout android:id="@+id/llRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_009" />
+            <TextView android:id="@+id/tvRegister" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/AvLink" android:text="@string/av_text_010" android:minHeight="48dp" android:gravity="center" android:layout_marginStart="6dp" android:clickable="true" android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

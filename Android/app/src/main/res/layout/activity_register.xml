@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/registerRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="20dp">
+            <ImageButton android:id="@+id/ibtnBack" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/av_text_011" android:padding="12dp" />
+            <TextView android:id="@+id/tvRegisterTitle" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_012" android:layout_weight="1" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <ImageView android:id="@+id/imgLogo" android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/logo_animevote" android:contentDescription="@string/av_text_001" android:importantForAccessibility="auto" android:scaleType="fitCenter" android:layout_gravity="center_horizontal" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" android:text="@string/av_text_013" android:gravity="center" android:layout_marginTop="12dp" />
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+        <TextView android:id="@+id/tvFullNameLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_014" android:labelFor="@+id/edtFullName" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtFullName" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_015" android:inputType="textPersonName" android:autofillHints="name" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvEmailLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_004" android:labelFor="@+id/edtEmail" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/edtEmail" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_005" android:inputType="textEmailAddress" android:autofillHints="emailAddress" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvPasswordLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_006" android:labelFor="@+id/edtPassword" android:layout_marginBottom="6dp" />
+        <com.example.animevote.PasswordEditText android:id="@+id/edtPassword" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_007" android:inputType="textPassword" android:autofillHints="newPassword" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <TextView android:id="@+id/tvConfirmPasswordLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_016" android:labelFor="@+id/edtConfirmPassword" android:layout_marginBottom="6dp" />
+        <com.example.animevote.PasswordEditText android:id="@+id/edtConfirmPassword" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_017" android:inputType="textPassword" android:autofillHints="newPassword" android:maxLines="1" />
+        <Space android:layout_width="match_parent" android:layout_height="14dp" />
+        <android.widget.Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_012" />
+        <Space android:layout_width="match_parent" android:layout_height="8dp" />
+        <TextView android:id="@+id/tvLogin" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLink" android:text="@string/av_text_018" android:gravity="center" android:minHeight="48dp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+</ScrollView>

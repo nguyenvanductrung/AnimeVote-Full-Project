@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cvVoteHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp" android:layout_marginBottom="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/imgAnimePoster" android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ic_image_placeholder" android:importantForAccessibility="no" android:scaleType="fitCenter" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
+            <TextView android:id="@+id/tvAnimeName" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" tools:text="Jujutsu Kaisen" />
+            <TextView android:id="@+id/tvVoteDate" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" tools:text="26/11/2026 • 20:30" />
+            <TextView android:id="@+id/tvVoteStatus" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLink" tools:text="Đã bình chọn" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

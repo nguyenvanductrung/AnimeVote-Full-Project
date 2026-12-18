@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/orderSuccessRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:gravity="center">
+        <ImageView android:id="@+id/imgSuccess" android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/ic_success" android:importantForAccessibility="no" android:scaleType="fitCenter" android:layout_gravity="center_horizontal" />
+        <Space android:layout_width="match_parent" android:layout_height="24dp" />
+        <TextView android:id="@+id/tvSuccessTitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_062" android:gravity="center" />
+        <Space android:layout_width="match_parent" android:layout_height="12dp" />
+        <TextView android:id="@+id/tvSuccessMessage" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_063" android:gravity="center" />
+        <Space android:layout_width="match_parent" android:layout_height="28dp" />
+        <android.widget.Button android:id="@+id/btnViewOrders" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_064" />
+        <Space android:layout_width="match_parent" android:layout_height="12dp" />
+        <android.widget.Button android:id="@+id/btnContinueShopping" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvSecondaryButton" android:text="@string/av_text_065" />
+    </LinearLayout>
+</ScrollView>

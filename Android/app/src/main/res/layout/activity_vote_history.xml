@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/voteHistoryRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="20dp">
+        <ImageButton android:id="@+id/ibtnBack" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/av_text_011" android:padding="12dp" />
+        <TextView android:id="@+id/tvScreenTitle" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_085" android:layout_weight="1" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_095" />
+    <Space android:layout_width="match_parent" android:layout_height="16dp" />
+    <ProgressBar android:id="@+id/pbVoteHistory" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:visibility="gone" />
+    <TextView android:id="@+id/tvEmptyVoteHistory" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvMuted" android:text="@string/av_text_096" android:visibility="gone" android:gravity="center" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvVoteHistory" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="8dp" tools:listitem="@layout/item_vote_history" tools:itemCount="4" />
+</LinearLayout>

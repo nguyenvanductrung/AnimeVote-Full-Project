@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/orderDialogRoot" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="20dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvTitle" android:text="@string/av_text_100" android:layout_marginBottom="8dp" />
+    <TextView android:id="@+id/tvSelectedProduct" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" tools:text="Móc khóa Naruto" />
+    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+    <TextView android:id="@+id/tvQuantityLabel" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvLabel" android:text="@string/av_text_101" android:labelFor="@+id/edtQuantity" android:layout_marginBottom="6dp" />
+    <EditText android:id="@+id/edtQuantity" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvInput" android:hint="@string/av_text_102" android:inputType="number" android:maxLines="1" />
+    <Space android:layout_width="match_parent" android:layout_height="14dp" />
+    <TextView android:id="@+id/tvOrderTotal" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvHeading" tools:text="Tổng: 35.000 đ" />
+    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+    <android.widget.Button android:id="@+id/btnConfirmOrder" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="@string/av_text_103" />
+    <Space android:layout_width="match_parent" android:layout_height="8dp" />
+    <android.widget.Button android:id="@+id/btnCancelOrder" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvSecondaryButton" android:text="@string/av_text_091" />
+</LinearLayout>

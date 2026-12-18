@@ -1,0 +1,2 @@
+# Quy tắc làm việc AI
+Đọc PROJECT_STATE.md trước; README.md cho setup, docs/API.md cho backend/Android contract, docs/UI-REFERENCE.md cho ID. Chỉ mở file liên quan theo task; không nạp toàn bộ original-spec.md khi không cần. Giữ ID hiện tại, không chỉnh Figma nếu không được yêu cầu. Mọi thay đổi API phải cập nhật contract và test. Không đánh dấu PASS cho bước chưa chạy. Sau task cập nhật PROJECT_STATE.md cùng bằng chứng. Không commit token, database, local.properties, hoặc dữ liệu cá nhân.
