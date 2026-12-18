@@ -24,7 +24,7 @@ def integer(b,key,lo=1,hi=2147483647):
     v=b.get(key); require(type(v) is int and lo<=v<=hi,f'{key} không hợp lệ'); return v
 ORDER_SQL='SELECT o.id,o.product_id,p.name AS product_name,o.quantity,o.unit_price_vnd,o.quantity*o.unit_price_vnd AS total_price_vnd,o.status,o.created_at FROM orders o JOIN products p ON p.id=o.product_id'
 
-def dispatch(method,path,body=None,token='',db_path=DB):
+def dispatch(method,path,body=None,token='',db_path=DB,idempotency_key='',admin_key=''):
     """Returns (JSON value, status code). Mutations are committed before return."""
     try:
         if method in ('POST','PUT'): require(isinstance(body,dict),'Body phải là JSON object')
@@ -51,7 +51,11 @@ def dispatch(method,path,body=None,token='',db_path=DB):
             if key==('GET','/api/products'): return rows(db,'SELECT * FROM products ORDER BY sort_order,id'),200
             if key==('GET','/api/votes/results'):
                 return rows(db,'SELECT a.id AS anime_id,a.title,COUNT(v.id) AS vote_count FROM anime a LEFT JOIN votes v ON a.id=v.anime_id GROUP BY a.id ORDER BY vote_count DESC,a.id'),200
-            protected={('POST','/api/auth/logout'),('POST','/api/auth/password'),('GET','/api/profile'),('PUT','/api/profile'),('GET','/api/address'),('PUT','/api/address'),('POST','/api/votes'),('GET','/api/votes/history'),('POST','/api/orders'),('GET','/api/orders'),('GET','/api/orders/latest')}
+            from commerce import is_commerce, commerce
+            if is_commerce(method,path):
+                require(uid is not None,'Hãy đăng nhập lại',401)
+                return commerce(db,method,path,b,uid,idempotency_key,admin_key)
+            protected={('POST','/api/auth/logout'),('POST','/api/auth/password'),('GET','/api/profile'),('PUT','/api/profile'),('GET','/api/address'),('PUT','/api/address'),('POST','/api/votes'),('GET','/api/votes/history')}
             require(key in protected,'Không tìm thấy API',404); require(uid is not None,'Hãy đăng nhập lại',401)
             if key==('POST','/api/auth/logout'):
                 db.execute('DELETE FROM sessions WHERE token_hash=?',(token_hash(token),)); return {'message':'Đã đăng xuất'},200
@@ -71,14 +75,10 @@ def dispatch(method,path,body=None,token='',db_path=DB):
             if key==('PUT','/api/address'):
                 fields=['recipient','phone','province','district','ward','detail']; vals=[string(b,k,300) for k in fields]; default=b.get('is_default',True); require(type(default) is bool,'is_default không hợp lệ'); db.execute('INSERT INTO addresses VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET recipient=excluded.recipient,phone=excluded.phone,province=excluded.province,district=excluded.district,ward=excluded.ward,detail=excluded.detail,is_default=excluded.is_default',(uid,*vals,int(default))); return {'message':'Đã lưu địa chỉ'},200
             if key==('POST','/api/votes'):
-                aid=integer(b,'anime_id'); require(db.execute('SELECT 1 FROM anime WHERE id=?',(aid,)).fetchone(),'Không tìm thấy phim',404); vid=db.execute('INSERT INTO votes(user_id,anime_id) VALUES(?,?)',(uid,aid)).lastrowid; return {'id':vid,'anime_id':aid},201
+                from commerce import idempotent
+                def vote():
+                    aid=integer(b,'anime_id'); require(db.execute('SELECT 1 FROM anime WHERE id=?',(aid,)).fetchone(),'Không tìm thấy phim',404); vid=db.execute('INSERT INTO votes(user_id,anime_id) VALUES(?,?)',(uid,aid)).lastrowid; return {'id':vid,'anime_id':aid},201
+                return idempotent(db,uid,'votes',idempotency_key,b,vote)
             if key==('GET','/api/votes/history'): return rows(db,'SELECT v.id,v.anime_id,a.title,v.created_at FROM votes v JOIN anime a ON a.id=v.anime_id WHERE v.user_id=? ORDER BY v.id DESC',(uid,)),200
-            if key==('POST','/api/orders'):
-                pid=integer(b,'product_id'); q=integer(b,'quantity',1,99); p=db.execute('SELECT price_vnd FROM products WHERE id=?',(pid,)).fetchone(); require(p is not None,'Không tìm thấy sản phẩm',404)
-                a=db.execute('SELECT * FROM addresses WHERE user_id=?',(uid,)).fetchone(); snapshot=json.dumps(dict(a),ensure_ascii=False) if a else ''
-                oid=db.execute('INSERT INTO orders(user_id,product_id,quantity,unit_price_vnd,address_snapshot) VALUES(?,?,?,?,?)',(uid,pid,q,p[0],snapshot)).lastrowid; return dict(db.execute(ORDER_SQL+' WHERE o.id=?',(oid,)).fetchone()),201
-            if key==('GET','/api/orders'): return rows(db,ORDER_SQL+' WHERE o.user_id=? ORDER BY o.id DESC',(uid,)),200
-            if key==('GET','/api/orders/latest'):
-                r=db.execute(ORDER_SQL+' WHERE o.user_id=? ORDER BY o.id DESC LIMIT 1',(uid,)).fetchone(); return {'order':dict(r) if r else None},200
     except ApiError as e: return {'message':e.message},e.status
     except __import__('sqlite3').IntegrityError: return {'message':'Dữ liệu trùng hoặc không hợp lệ'},409

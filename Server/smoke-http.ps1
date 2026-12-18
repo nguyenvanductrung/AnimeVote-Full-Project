@@ -10,9 +10,16 @@ function Post($path,$body,$headers=@{}) { Invoke-RestMethod "$base/$path" -Metho
 Post 'auth/register' @{name='Smoke Test';email=$email;password=$pw} | Out-Null
 $login=Post 'auth/login' @{email=$email;password=$pw}
 $h=@{Authorization="Bearer $($login.token)"}
-Post 'votes' @{anime_id=$anime[0].id} $h | Out-Null
-$order=Post 'orders' @{product_id=$products[0].id;quantity=2;unit_price_vnd=1} $h
-if ($order.total_price_vnd -ne (2*$products[0].price_vnd)) { throw 'Price mismatch' }
+$voteHeaders=@{Authorization=$h.Authorization;'Idempotency-Key'=[guid]::NewGuid().ToString()}
+Post 'votes' @{anime_id=$anime[0].id} $voteHeaders | Out-Null
+$address=@{recipient='Smoke Test';phone='0901234567';province='Ha Noi';district='Ba Dinh';ward='Phuc Xa';detail='1 Test Street';is_default=$true}
+Invoke-RestMethod "$base/address" -Method Put -ContentType 'application/json' -Headers $h -Body ($address | ConvertTo-Json -Compress) | Out-Null
+$orderHeaders=@{Authorization=$h.Authorization;'Idempotency-Key'=[guid]::NewGuid().ToString()}
+$body=@{items=@(@{product_id=$products[0].id;quantity=2},@{product_id=$products[1].id;quantity=1})}
+$order=Post 'orders' $body $orderHeaders
+$replay=Post 'orders' $body $orderHeaders
+if ($order.id -ne $replay.id) { throw 'Duplicate order' }
+if ($order.total_price_vnd -ne (2*$products[0].price_vnd+$products[1].price_vnd)) { throw 'Price mismatch' }
 $history=Invoke-RestMethod "$base/votes/history" -Headers $h
 if ($history.Count -ne 1) { throw 'History mismatch' }
 Post 'auth/logout' @{} $h | Out-Null

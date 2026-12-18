@@ -1,14 +1,38 @@
 # AnimeVote — dự án Android và Server (bản demo mở rộng 15 màn hình)
 
+## Giỏ hàng và quản lý đơn
+
+Giỏ hàng lưu trên server theo tài khoản. Thêm sản phẩm từ Cửa hàng, mở Giỏ hàng
+để chỉnh số lượng, sau đó lưu địa chỉ và xác nhận đơn. Đơn hàng có trang chi tiết
+và có thể hủy khi còn chờ hoặc đã xác nhận. Khi mất phản hồi, ứng dụng lưu khóa
+và cho phép kiểm tra lại cùng yêu cầu.
+
+Trước khi nâng cấp database đang dùng, dừng server và sao lưu SQLite bằng
+SQLite Backup API. Khi khởi động, server tự chuyển dữ liệu đơn cũ vào
+`order_items` và tạo lịch sử trạng thái. Kiểm tra bản sao trước khi triển khai.
+
+Để quản trị trạng thái trong môi trường demo, đặt `ANIMEVOTE_ADMIN_KEY` trên
+server và gửi `X-Admin-Key` cùng phiên đăng nhập hợp lệ tới
+`PUT /api/admin/orders/{id}/status`. Khóa chỉ được giữ ở phía quản trị.
+Xem quy tắc chuyển trạng thái trong `docs/API.md`.
+
+Kiểm thử Pixel 6 dùng bản cài song song với
+`gradle :app:assembleDebug -PverificationInstall`. Script
+`tools/verify_commerce_ui.py` cần backend thử riêng và cờ `--run`.
+`tools/fault_server.py` mô phỏng mất phản hồi sau khi ghi đơn. Đặt
+`ANIMEVOTE_DB` tới file SQLite thử riêng trước khi chạy script này, build với
+`-PapiUrl=http://10.0.2.2:5001/` và thêm `--fault` khi chạy UI test.
+Ảnh nghiệm thu nằm trong `evidence/commerce-ui/`.
+
 ## Đọc trước
-Dự án dùng Kotlin + XML, một Activity chứa các screen view, RecyclerView, Retrofit/Gson và Coroutines; Python Flask và SQLite trên server. Tái sử dụng bộ 15 giao diện XML ngày 26/11 và catalog 65 sản phẩm có sẵn. Có 25 tựa anime suy ra từ catalog (không phải bộ 8 phim/4 sản phẩm của tài liệu ban đầu). Các trường metadata chưa có nguồn để trống. Ảnh poster/sản phẩm là vector placeholder; URL nguồn catalog được giữ để đối chiếu, không tự hotlink hoặc phân phối ảnh thương mại. Dữ liệu sản phẩm là tham khảo, không xác nhận giá/tồn kho. Đơn đặt thử, không thanh toán/vận chuyển thật. Tài khoản, hồ sơ, phiếu, địa chỉ, đơn hàng ở SQLite server; Android chỉ lưu token đăng nhập trong SharedPreferences riêng của app để duy trì phiên demo.
+Dự án dùng Kotlin, XML, RecyclerView, Retrofit/Gson, Coroutines và AndroidX ViewModel; backend Python Flask và SQLite. Catalog gồm 65 sản phẩm và 25 tựa anime. Metadata chưa có nguồn được để trống. Hình ảnh là minh họa; giá và tồn kho chỉ phục vụ demo. Tài khoản, phiếu, địa chỉ, giỏ và đơn hàng lưu trên server. Token Android được mã hóa bằng Android Keystore.
 
 ### Trạng thái
 - Bản nâng cấp giao diện 18/12/2026 đã build và chạy trên Pixel 6. Xem `PROJECT_STATE.md`, `docs/ART-DIRECTION.md` và ảnh trong `evidence/ui/` để đối chiếu.
 - Có mã nguồn 15 màn hình/trạng thái và layout hỗ trợ, API và dữ liệu seed.
 - 7 nhóm unittest service + SQLite đã chạy đạt; kiểm tra tài nguyên XML và ID đạt. Xem `evidence/`.
 - APK debug đã build và kiểm thử trên Pixel 6. Xem giới hạn kiểm thử trong `PROJECT_STATE.md`.
-- Chưa kiểm chứng giống Figma từng pixel; sử dụng bản XML lưu trước. Chưa có email reset, trang quản trị/chuyển trạng thái đơn, thanh toán, chống spam/rate limit, idempotency server. Đơn hàng demo mặc định pending; bộ lọc completed sẽ trống nếu chưa có quy trình quản trị. Xoay màn hình có thể làm mất trạng thái UI chưa lưu; POST không tự retry, phải kiểm tra kết quả trước khi gửi lại. HTTPS và bảo vệ token (ví dụ lưu mã hóa/Keystore) cần trước khi phát hành. Không sử dụng dữ liệu cá nhân thật trong môi trường HTTP local.
+- Chưa đối chiếu Figma từng pixel. Chưa có email khôi phục mật khẩu, thanh toán, vận chuyển thực hoặc giới hạn tốc độ tích hợp. API quản trị trạng thái dùng khóa môi trường. HTTPS và cấu hình triển khai bảo mật cần hoàn thiện trước khi phát hành. Không dùng dữ liệu cá nhân thật với HTTP local.
 - Khác yêu cầu bài thực hành gốc dùng SQLiteOpenHelper và file Android; xác nhận giảng viên.
 
 ## 1. Cài môi trường Windows
@@ -54,7 +78,7 @@ apiUrl=http://192.168.1.20:5000/
 Đổi IP đúng, có dấu `/` cuối. Sync/rebuild app. Bật Developer Options, USB debugging, cắm USB và cho phép debug. Nếu máy không vào được API, kiểm tra Firewall (chỉ mở TCP 5000 trên mạng riêng), cùng Wi-Fi và thử URL `http://IP:5000/api/health` trên trình duyệt điện thoại. Emulator dùng mặc định `10.0.2.2` chứ không phải localhost. Điện thoại thật dùng IP LAN. Khi quay lại emulator, xóa dòng apiUrl.
 
 ## 5. Thao tác demo
-Đăng ký tài khoản thử (email giả hợp lệ, ví dụ `demo@example.test`, mật khẩu từ 8 ký tự), đăng nhập. Vào Bình chọn, chọn anime, bấm Bình chọn rồi kiểm tra bảng xếp hạng. Cửa hàng lần đầu hiển thị chưa có đơn; chọn Xem sản phẩm, lọc/nhập tìm kiếm, tăng/giảm số lượng, xác nhận đơn. Vào Cài đặt kiểm tra hồ sơ, đổi mật khẩu, địa chỉ, đơn hàng, lịch sử; đăng xuất. Tạo tài khoản thứ hai để kiểm tra đơn/lịch sử riêng biệt và bảng xếp hạng dùng chung. Không dùng thông tin cá nhân thật cho demo.
+Đăng ký tài khoản thử, đăng nhập và chọn anime để bình chọn. Trong Cửa hàng, thêm nhiều sản phẩm vào giỏ, điều chỉnh số lượng, lưu địa chỉ rồi kiểm tra và xác nhận đơn. Mở Đơn hàng để xem chi tiết hoặc hủy khi còn hợp lệ. Dùng tài khoản thứ hai để kiểm tra phân quyền và bảng xếp hạng chung.
 
 ## 6. Kiểm thử và DB
 Từ thư mục gốc:

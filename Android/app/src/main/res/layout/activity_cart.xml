@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageButton android:id="@+id/ibtnBack" android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_back" android:padding="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="Quay lại" />
+        <TextView android:id="@+id/cartTitle" style="@style/AvTitle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Giỏ hàng" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/cartLoading" android:layout_width="32dp" android:layout_height="32dp"
+        android:layout_gravity="center" android:visibility="gone" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:id="@+id/cartContent" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </ScrollView>
+    <TextView android:id="@+id/cartTotal" style="@style/AvHeading" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="12dp" />
+    <Button android:id="@+id/btnCheckout" style="@style/AvPrimaryButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Kiểm tra và đặt hàng" />
+    <Button android:id="@+id/btnCartRetry" style="@style/AvSecondaryButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Thử lại" android:visibility="gone" />
+</LinearLayout>

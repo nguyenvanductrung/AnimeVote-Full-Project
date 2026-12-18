@@ -9,7 +9,9 @@ init_db()
 def api(route):
     auth=request.headers.get('Authorization','')
     token=auth[7:] if auth.startswith('Bearer ') else ''
-    result,status=dispatch(request.method,'/api/'+route,request.get_json(silent=True),token)
+    result,status=dispatch(request.method,'/api/'+route,request.get_json(silent=True),token,
+                           idempotency_key=request.headers.get('Idempotency-Key',''),
+                           admin_key=request.headers.get('X-Admin-Key',''))
     return jsonify(result),status
 @app.errorhandler(404)
 def missing(_): return jsonify(message='Không tìm thấy API'),404

@@ -32,5 +32,5 @@
     <Button android:id="@+id/btnOrder" style="@style/AvPrimaryButton"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/av_text_099" />
+        android:text="Thêm vào giỏ" />
 </LinearLayout>

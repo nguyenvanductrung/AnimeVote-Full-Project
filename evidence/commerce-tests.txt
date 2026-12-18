@@ -1,0 +1,26 @@
+C:\Users\Admin\anaconda3\python.exe -m unittest discover -s Server/tests -v
+test_bad_body_unknown (test_service.TestService.test_bad_body_unknown) ... ok
+test_concurrent_retries (test_service.TestService.test_concurrent_retries) ... ok
+test_idempotency_cart_and_status (test_service.TestService.test_idempotency_cart_and_status) ... ok
+test_legacy_migration (test_service.TestService.test_legacy_migration) ... ok
+test_orders_price_isolation (test_service.TestService.test_orders_price_isolation) ... ok
+test_password_logout (test_service.TestService.test_password_logout) ... ok
+test_profile_address (test_service.TestService.test_profile_address) ... ok
+test_rank_ties_and_invalid_address (test_service.TestService.test_rank_ties_and_invalid_address) ... ok
+test_register_login_errors (test_service.TestService.test_register_login_errors) ... ok
+test_seed_health_restart (test_service.TestService.test_seed_health_restart) ... ok
+test_vote_replay_and_intentional_repeat (test_service.TestService.test_vote_replay_and_intentional_repeat) ... ok
+test_votes_shared_private_history (test_service.TestService.test_votes_shared_private_history) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.123s
+
+OK
+
+C:\Users\Admin\anaconda3\python.exe tools/check_project.py
+{
+  "layouts": 26,
+  "unique_ids": 176,
+  "errors": []
+}
+

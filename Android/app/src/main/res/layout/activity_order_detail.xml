@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/ibtnBack" android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_back" android:padding="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="Quay lại" />
+        <TextView style="@style/AvTitle" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Chi tiết đơn hàng" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/detailLoading" android:layout_width="32dp" android:layout_height="32dp"
+        android:layout_gravity="center" android:visibility="gone" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingTop="16dp">
+            <TextView android:id="@+id/detailSummary" style="@style/AvHeading" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="@drawable/bg_card" android:padding="16dp" />
+            <TextView style="@style/AvHeading" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Sản phẩm" />
+            <TextView android:id="@+id/detailItems" style="@style/AvBody" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="@drawable/bg_card" android:padding="16dp"
+                android:layout_marginTop="8dp" />
+            <TextView style="@style/AvHeading" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Địa chỉ giao hàng" />
+            <TextView android:id="@+id/detailAddress" style="@style/AvBody" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="@drawable/bg_card" android:padding="16dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </ScrollView>
+    <TextView android:id="@+id/detailTotal" style="@style/AvHeading" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="12dp" />
+    <Button android:id="@+id/btnCancelOrder" style="@style/AvSecondaryButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Hủy đơn hàng" android:visibility="gone" />
+</LinearLayout>

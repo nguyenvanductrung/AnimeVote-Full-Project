@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/bg_card"
+    android:padding="16dp" android:layout_marginBottom="12dp">
+    <TextView android:id="@+id/cartName" style="@style/AvHeading" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/cartPrice" style="@style/AvMuted" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <Button android:id="@+id/cartMinus" style="@style/AvChipButton" android:layout_width="48dp" android:layout_height="48dp" android:text="−" android:contentDescription="Giảm số lượng" />
+        <TextView android:id="@+id/cartQuantity" style="@style/AvBody" android:layout_width="48dp" android:layout_height="wrap_content" android:gravity="center" />
+        <Button android:id="@+id/cartPlus" style="@style/AvChipButton" android:layout_width="48dp" android:layout_height="48dp" android:text="+" android:contentDescription="Tăng số lượng" />
+        <Button android:id="@+id/cartRemove" style="@style/AvSecondaryButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Xóa" />
+    </LinearLayout>
+</LinearLayout>

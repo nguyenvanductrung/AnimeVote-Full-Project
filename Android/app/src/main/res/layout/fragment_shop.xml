@@ -17,5 +17,8 @@
         android:gravity="center" android:padding="24dp" android:visibility="gone"
         android:text="@string/no_products" />
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvProducts" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="8dp" tools:listitem="@layout/item_product" tools:itemCount="4" />
-    <android.widget.Button android:id="@+id/btnMyOrders" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_055" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/btnCart" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" style="@style/AvPrimaryButton" android:text="Giỏ hàng" />
+        <Button android:id="@+id/btnMyOrders" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" style="@style/AvChipButton" android:text="@string/av_text_055" />
+    </LinearLayout>
 </LinearLayout>
