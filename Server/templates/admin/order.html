@@ -1,0 +1,80 @@
+{% extends 'admin/base.html' %}
+{% macro money(value) -%}{{ '{:,}'.format(value).replace(',', '.') }} ₫{%- endmacro %}
+{% block title %}Đơn #{{ order.id }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('admin.orders') }}">← Danh sách đơn hàng</a>
+<header class="page-heading order-heading">
+    <div>
+        <h1>Đơn #{{ order.id }}</h1>
+        <p>{{ order.created_at }} UTC</p>
+    </div>
+    <span class="status {{ order.status }}" id="current-status">{{ status_labels[order.status] }}</span>
+</header>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+
+<div class="detail-grid">
+    <section class="panel" aria-labelledby="items-heading">
+        <h2 id="items-heading" class="panel-heading">Sản phẩm</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Các dòng hàng">
+            <table class="items">
+                <thead><tr><th scope="col">Tên sản phẩm</th><th scope="col" class="numeric">SL</th><th scope="col" class="numeric">Đơn giá</th><th scope="col" class="numeric">Thành tiền</th></tr></thead>
+                <tbody>
+                    {% for item in order['items'] %}
+                    <tr>
+                        <th scope="row">{{ item.product_name }}</th>
+                        <td class="numeric">{{ item.quantity }}</td>
+                        <td class="numeric nowrap">{{ money(item.unit_price_vnd) }}</td>
+                        <td class="numeric nowrap">{{ money(item.quantity * item.unit_price_vnd) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="total"><span>Tổng tiền</span><strong>{{ money(order.total_price_vnd) }}</strong></p>
+    </section>
+
+    <section class="panel panel-inner" aria-labelledby="address-heading">
+        <h2 id="address-heading">Địa chỉ giao hàng</h2>
+        {% set address = order.address_snapshot %}
+        {% if address %}
+        <address>
+            <strong>{{ address.recipient }}</strong><br>
+            {{ address.phone }}<br>
+            {{ address.detail }}<br>
+            {{ address.ward }}, {{ address.district }}, {{ address.province }}
+        </address>
+        {% else %}
+        <p>{{ order.legacy_address or 'Chưa có địa chỉ' }}</p>
+        {% endif %}
+    </section>
+
+    <section class="panel panel-inner" aria-labelledby="history-heading">
+        <h2 id="history-heading">Lịch sử trạng thái</h2>
+        <ol class="history">
+            {% for item in history %}
+            <li>
+                <span class="status {{ item.status }}">{{ status_labels.get(item.status, item.status) }}</span>
+                <span class="history-time">{{ item.created_at }} UTC</span>
+                {% if item.actor %}<span class="history-actor">{{ item.actor }} · #{{ item.actor_user_id }}</span>{% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    {% if transitions %}
+    <section class="panel panel-inner" aria-labelledby="transition-heading">
+        <h2 id="transition-heading">Cập nhật đơn</h2>
+        <form class="update-form" method="post" action="{{ url_for('admin.update_status', order_id=order.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="expected_status" value="{{ order.status }}">
+            <label for="new-status">Trạng thái mới</label>
+            <select id="new-status" name="status" required>
+                <option value="">Chọn trạng thái</option>
+                {% for value in transitions %}<option value="{{ value }}">{{ status_labels[value] }}</option>{% endfor %}
+            </select>
+            <button type="submit">Cập nhật trạng thái</button>
+        </form>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

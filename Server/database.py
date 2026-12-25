@@ -33,9 +33,22 @@ def init_db(path=DB):
             db.execute('DROP TABLE orders')
             db.execute('ALTER TABLE orders_new RENAME TO orders')
             db.execute('CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id)')
+            db.execute('CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status,id)')
             db.commit()
             db.execute('PRAGMA foreign_keys=ON')
         db.execute('BEGIN IMMEDIATE')
+        admin_session_columns = {column['name'] for column in db.execute('PRAGMA table_info(admin_sessions)')}
+        if 'session_kind' not in admin_session_columns:
+            db.execute("ALTER TABLE admin_sessions ADD COLUMN session_kind TEXT NOT NULL DEFAULT 'web' "
+                       "CHECK(session_kind IN ('web','android'))")
+        user_columns = {column['name'] for column in db.execute('PRAGMA table_info(users)')}
+        if 'role' not in user_columns:
+            db.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'customer' "
+                       "CHECK(role IN ('customer','admin'))")
+        history_columns = {column['name'] for column in db.execute('PRAGMA table_info(order_status_history)')}
+        if 'actor_user_id' not in history_columns:
+            db.execute('ALTER TABLE order_status_history ADD COLUMN actor_user_id INTEGER '
+                       'REFERENCES users(id) ON DELETE SET NULL')
         db.execute('INSERT OR IGNORE INTO order_items SELECT o.id,o.product_id,p.name,o.quantity,o.unit_price_vnd FROM orders o JOIN products p ON p.id=o.product_id')
         db.execute('INSERT INTO order_status_history(order_id,status,created_at) SELECT id,status,created_at FROM orders o WHERE NOT EXISTS(SELECT 1 FROM order_status_history h WHERE h.order_id=o.id)')
         for p in sorted(catalog, key=lambda x:x['sort_order']):

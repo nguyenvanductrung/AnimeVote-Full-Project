@@ -26,6 +26,13 @@ Debug dùng `http://10.0.2.2:5000/`. JSON UTF-8. API riêng tư yêu cầu
 | GET | /api/orders/{id} | đơn, items, address_snapshot, status_history, total_price_vnd |
 | POST | /api/orders/{id}/cancel | {} → đơn đã hủy |
 | PUT | /api/admin/orders/{id}/status | status → đơn cập nhật |
+| POST | /api/admin/v1/auth/login | admin email, password → token, expires_at, user |
+| GET | /api/admin/v1/auth/session | kiểm tra phiên Android admin, trả user |
+| POST | /api/admin/v1/auth/logout | thu hồi phiên Android admin hiện tại |
+| GET | /api/admin/v1/dashboard?period=today | tổng hợp các trạng thái, đơn cần xử lý và 5 đơn mới nhất |
+| GET | /api/admin/v1/orders?status=pending&q=123&page=1 | danh sách và thông tin phân trang, 20 đơn mỗi trang |
+| GET | /api/admin/v1/orders/{id} | chi tiết, địa chỉ đã lưu, lịch sử có người thao tác và allowed_transitions |
+| PUT | /api/admin/v1/orders/{id}/status | status, expected_status → đơn đã cập nhật |
 
 ## Gửi lại và checkout
 
@@ -44,10 +51,39 @@ Các mục đã đặt được trừ khỏi giỏ sau khi ghi đơn. Đơn cũ 
 
 Trạng thái đi theo pending → confirmed → shipping → completed.
 Người mua có thể hủy đơn pending hoặc confirmed của mình. Quản trị viên
-có thể chuyển pending hoặc confirmed sang cancelled. API quản trị yêu cầu
-phiên hợp lệ và header `X-Admin-Key` khớp biến môi trường
-`ANIMEVOTE_ADMIN_KEY`. Khi chưa cấu hình, API quản trị luôn từ chối.
-Chỉ dùng khóa này từ môi trường quản trị qua HTTPS, không nhúng vào APK.
+có thể chuyển pending hoặc confirmed sang cancelled. API
+`PUT /api/admin/orders/{id}/status` yêu cầu Bearer token hợp lệ của tài khoản
+có quyền `admin` và header `X-Admin-Key` khớp biến môi trường
+`ANIMEVOTE_ADMIN_KEY`. Khi chưa cấu hình khóa, API này luôn từ chối.
+Chỉ dùng khóa từ môi trường quản trị qua HTTPS và giữ khóa ngoài APK.
+
+Web `/admin` dùng biểu mẫu HTML, cookie phiên riêng và CSRF. Quản trị viên
+đăng nhập bằng tài khoản được tạo qua `flask --app app admin create-user`.
+Android dùng phiên Bearer riêng, hết hạn sau 8 giờ, lưu token đã mã hóa bằng
+Android Keystore và thu hồi phiên khi đăng xuất. Phiên web cũ mặc định mang
+loại `web` và không dùng được với API Android. Tài khoản khách và phiên khách
+cũng không được truy cập API Android quản trị. Phản hồi API `/api/admin/v1/`
+đặt `Cache-Control: no-store`.
+
+`GET /api/admin/v1/dashboard` nhận `period=today`, `last_7_days` hoặc
+`last_30_days`. Mốc bắt đầu là nửa đêm ngày địa phương đầu kỳ theo
+`Asia/Ho_Chi_Minh`, mốc kết thúc là nửa đêm ngày sau ngày hiện tại và không
+được tính vào kỳ. Cả hai mốc được trả về UTC để dùng làm cặp
+`from_utc`/`to_utc` khi lọc danh sách đơn. `needs_confirmation` và
+`shipping_orders` đếm các đơn hiện ở trạng thái tương ứng bất kể ngày đặt.
+`completed_value_vnd` cộng dòng hàng đã lưu cho các đơn hoàn thành được tạo
+trong kỳ. Giá trị này dùng giá lúc đặt đơn. Hệ thống demo không ghi nhận tiền
+thực thu.
+
+`PUT /api/admin/v1/orders/{id}/status` dùng chung các bước chuyển trạng thái
+với trang web. Bắt buộc khớp `expected_status` hiện tại. Nếu web, khách hoặc
+thiết bị khác đã cập nhật trước đó, API trả 409 để Android tải chi tiết mới.
+Ghi trạng thái và lịch sử người thao tác trong cùng transaction.
+Trang chi tiết gửi kèm trạng thái lúc mở đơn. Nếu đơn đã đổi trạng thái,
+server trả 409 và hiển thị thông tin mới để người thao tác kiểm tra lại.
+Thay đổi đơn và lịch sử ghi nhận người thao tác trong cùng transaction.
+API đơn hàng của Android tiếp tục trả `status` và `status_history` theo
+cấu trúc trên.
 
 HTTP 400 dữ liệu sai, 401 phiên không hợp lệ, 403 thiếu quyền, 404 không
 tìm thấy, 409 xung đột, 413 body quá lớn, 429 quá nhiều yêu cầu nếu được

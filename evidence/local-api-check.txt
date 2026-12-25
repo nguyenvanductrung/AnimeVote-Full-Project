@@ -1,0 +1,6 @@
+Local API check: 2026-12-25
+GET http://127.0.0.1:5000/api/health -> {"status":"ok"}
+GET http://127.0.0.1:5000/api/anime -> 25 items
+GET http://127.0.0.1:5000/api/products -> 65 items
+Android emulator Pixel 6: tapped Retry; connection error dialog closed; home screen displayed.
+Backend: Python 3.12.7, Flask 3.0.3, port 5000.

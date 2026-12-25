@@ -725,5 +725,9 @@ class MainActivity: ComponentActivity() {
                 bind(holder.itemView,item)
         }
     }
+    fun openAdminLogin(view: View) {
+        startActivity(android.content.Intent(this, com.example.animevote.admin.AdminActivity::class.java))
+    }
+
     private class Holder(v:View):RecyclerView.ViewHolder(v)
 }

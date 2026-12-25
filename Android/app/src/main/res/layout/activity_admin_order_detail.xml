@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/adminOrderDetailRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="8dp" android:paddingEnd="16dp">
+        <Button android:id="@+id/btnAdminBackToOrders" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/AvSecondaryButton" android:text="Đơn hàng" />
+        <TextView android:id="@+id/tvAdminDetailHeading" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" style="@style/AvHeading" android:text="Chi tiết đơn" />
+        <Button android:id="@+id/btnAdminLogout" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/AvSecondaryButton" android:text="Đăng xuất" />
+    </LinearLayout>
+
+    <ProgressBar android:id="@+id/pbAdminDetail" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:layout_margin="12dp" android:visibility="gone" />
+    <TextView android:id="@+id/tvAdminDetailError" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/error" android:visibility="gone" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvAdminDetailSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:padding="16dp" style="@style/AvBody" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Sản phẩm" style="@style/AvHeading" />
+            <LinearLayout android:id="@+id/adminDetailItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+            <TextView android:id="@+id/tvAdminDetailAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:padding="16dp" style="@style/AvBody" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Lịch sử trạng thái" style="@style/AvHeading" />
+            <LinearLayout android:id="@+id/adminDetailHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Cập nhật trạng thái" style="@style/AvHeading" />
+            <Spinner android:id="@+id/spAdminNextStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minHeight="48dp" android:background="@drawable/bg_edit_text" android:paddingStart="12dp" android:paddingEnd="12dp" />
+            <Button android:id="@+id/btnAdminUpdateStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" style="@style/AvPrimaryButton" android:text="Xác nhận cập nhật" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

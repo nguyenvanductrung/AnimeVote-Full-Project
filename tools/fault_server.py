@@ -12,8 +12,9 @@ from werkzeug.serving import run_simple
 if not os.environ.get('ANIMEVOTE_DB'):
     raise SystemExit('ANIMEVOTE_DB must point to a disposable test database')
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Server'))
-from app import app
+from app import create_app
 
+app = create_app()
 lock=threading.Lock()
 dropped=False
 

@@ -11,10 +11,58 @@ Trước khi nâng cấp database đang dùng, dừng server và sao lưu SQLite
 SQLite Backup API. Khi khởi động, server tự chuyển dữ liệu đơn cũ vào
 `order_items` và tạo lịch sử trạng thái. Kiểm tra bản sao trước khi triển khai.
 
-Để quản trị trạng thái trong môi trường demo, đặt `ANIMEVOTE_ADMIN_KEY` trên
-server và gửi `X-Admin-Key` cùng phiên đăng nhập hợp lệ tới
-`PUT /api/admin/orders/{id}/status`. Khóa chỉ được giữ ở phía quản trị.
-Xem quy tắc chuyển trạng thái trong `docs/API.md`.
+## Trang quản trị đơn hàng
+
+Từ thư mục `Server`, dùng Python trong `.venv` sau khi cài các thư viện ở
+phần khởi động backend. Tạo tài khoản quản trị và chạy web trên máy cục bộ:
+
+```powershell
+$env:ANIMEVOTE_ADMIN_SESSION_SECRET = .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+$env:ANIMEVOTE_ADMIN_INSECURE_HTTP = '1'  # Chỉ thử trên máy cục bộ
+.\.venv\Scripts\python.exe -m flask --app app admin create-user --name 'Quản trị đơn hàng' --email 'admin@example.test'
+.\.venv\Scripts\python.exe -m flask --app app run --host 127.0.0.1 --port 5000
+```
+
+Lệnh tạo tài khoản sẽ hỏi mật khẩu và xác nhận. Dùng địa chỉ email riêng
+chưa đăng ký trong database. Chạy lệnh tạo tài khoản một lần cho mỗi tài
+khoản. Mở [trang quản trị](http://127.0.0.1:5000/admin), lọc theo mã hoặc
+trạng thái rồi chọn mã đơn để xem chi tiết và cập nhật. Trên Android, mở
+lại danh sách hoặc chi tiết đơn để lấy trạng thái mới. Chọn **Đăng nhập quản trị**
+trên màn hình đăng nhập để xử lý đơn trong Android với tài khoản admin.
+
+Khi triển khai qua HTTPS, giữ `ANIMEVOTE_ADMIN_SESSION_SECRET` ổn định và
+bí mật, đồng thời bỏ `ANIMEVOTE_ADMIN_INSECURE_HTTP` để cookie yêu cầu HTTPS.
+Trang web dùng phiên riêng, hết hạn sau 8 giờ. Quy tắc trạng thái và yêu
+cầu cho API quản trị dùng dòng lệnh nằm trong `docs/API.md`.
+
+### Dữ liệu mẫu riêng cho Admin Android
+
+Lệnh sau tạo 40 đơn hàng, 8 khách hàng giả và một tài khoản admin trong một
+SQLite riêng. Lệnh sẽ hỏi mật khẩu admin khi tạo lần đầu. Chạy lại sẽ cập nhật
+đúng 40 đơn mẫu, giữ nguyên tài khoản admin và không nhân bản đơn. Không chạy
+lệnh này với database cửa hàng đang dùng.
+
+```powershell
+cd .\Server
+$env:ANIMEVOTE_DB = (Join-Path (Get-Location) 'instance\animevote-demo.sqlite3')
+$env:ANIMEVOTE_ADMIN_SESSION_SECRET = .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+.\.venv\Scripts\python.exe -m flask --app app demo seed --database $env:ANIMEVOTE_DB
+$env:ANIMEVOTE_ADMIN_INSECURE_HTTP = '1'  # Chỉ dùng khi thử local
+.\.venv\Scripts\python.exe -m flask --app app run --host 0.0.0.0 --port 5001
+```
+
+Để mở app Android với database demo, build debug với
+`-PverificationInstall -PapiUrl=http://10.0.2.2:5001/`, rồi đăng nhập bằng
+email và mật khẩu sau:
+
+| Tài khoản demo | Giá trị |
+|---|---|
+| Email | `admin.demo@example.test` |
+| Mật khẩu | Nhập khi seed database lần đầu; lệnh seed không lưu mật khẩu vào repo. |
+
+Seed lại không đổi mật khẩu của tài khoản đã có. Nếu Android Studio đang dùng
+server port 5000, đổi port server hoặc URL build cho khớp. Database demo nằm ở
+`Server/instance/animevote-demo.sqlite3` và không được tự tạo khi app mở.
 
 Kiểm thử Pixel 6 dùng bản cài song song với
 `gradle :app:assembleDebug -PverificationInstall`. Script
@@ -32,7 +80,7 @@ Dự án dùng Kotlin, XML, RecyclerView, Retrofit/Gson, Coroutines và AndroidX
 - Có mã nguồn 15 màn hình/trạng thái và layout hỗ trợ, API và dữ liệu seed.
 - 7 nhóm unittest service + SQLite đã chạy đạt; kiểm tra tài nguyên XML và ID đạt. Xem `evidence/`.
 - APK debug đã build và kiểm thử trên Pixel 6. Xem giới hạn kiểm thử trong `PROJECT_STATE.md`.
-- Chưa đối chiếu Figma từng pixel. Chưa có email khôi phục mật khẩu, thanh toán, vận chuyển thực hoặc giới hạn tốc độ tích hợp. API quản trị trạng thái dùng khóa môi trường. HTTPS và cấu hình triển khai bảo mật cần hoàn thiện trước khi phát hành. Không dùng dữ liệu cá nhân thật với HTTP local.
+- Chưa đối chiếu Figma từng pixel. Chưa có email khôi phục mật khẩu, thanh toán, vận chuyển thực hoặc giới hạn tốc độ tích hợp. Trang quản trị hỗ trợ xử lý đơn hàng. HTTPS và cấu hình triển khai bảo mật cần hoàn thiện trước khi phát hành. Không dùng dữ liệu cá nhân thật với HTTP local.
 - Khác yêu cầu bài thực hành gốc dùng SQLiteOpenHelper và file Android; xác nhận giảng viên.
 
 ## 1. Cài môi trường Windows
@@ -92,7 +140,7 @@ Các unittest dùng DB tạm, không thay đổi DB demo. Sau khi Flask hoạt �
 - `Android/app/src/main/res/layout`: 23 layout; `docs/UI-REFERENCE.md` là danh sách và ID trước khi tích hợp (có một số ghi chú cũ về layout include, hiện đã bỏ include home khỏi activity_main).
 - `Android/app/src/main/java/com/example/animevote/MainActivity.kt`: điều hướng, xử lý sự kiện, hiển thị, đăng nhập, chọn ảnh đại diện. Dùng chung các screen view thay vì 15 Activity.
 - `network/ApiService.kt`: Retrofit, HTTP, JSON và lỗi.
-- `Server/schema.sql`: bảng, ràng buộc; `database.py`: seed; `service.py`: nghiệp vụ, xác thực và phân quyền; `app.py`: Flask HTTP adapter.
+- `Server/schema.sql`: bảng và ràng buộc. `database.py`: seed và migration. `service.py`: nghiệp vụ và xác thực. `app.py`: khởi tạo Flask. `admin.py` và `templates/admin`: phiên web và giao diện xử lý đơn.
 - `Server/data/products_catalog.json`: catalog nguồn; `Server/tests`: kiểm thử; `docs/API.md`: hợp đồng API; `original-spec.md`: tài liệu gốc để đối chiếu; `PROJECT_STATE.md`: trạng thái; `AGENTS.md`: chỉ dẫn đọc theo task.
 
 ## 8. Khắc phục lỗi

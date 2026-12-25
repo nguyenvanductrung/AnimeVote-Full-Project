@@ -1,0 +1,19 @@
+25/12/2026 — Kiểm thử trang quản trị đơn hàng
+
+Backend
+- python -m unittest discover -s Server/tests -v — 17/17 đạt.
+- Bao gồm migration lặp lại, phân quyền, CSRF, hết hạn và thu hồi phiên, phân trang,
+  ghi lịch sử và hai biểu mẫu đồng thời cập nhật cùng đơn.
+- python tools/check_project.py — 26 layout, 176 ID, 0 lỗi.
+- python -m flask --app app routes — các route /admin và /api được đăng ký.
+
+Luồng thực tế trên Edge (Playwright) và Pixel 6 (APK verification hiện có)
+- Flask 3.0.3 chạy riêng tại 127.0.0.1:5001 với SQLite tạm và tài khoản giả.
+- Mở /admin khi chưa đăng nhập dẫn tới biểu mẫu. Đăng nhập quản trị thành công.
+- Trên Android đăng ký, đăng nhập, thêm hai sản phẩm, lưu địa chỉ và đặt đơn #1.
+  Chi tiết đơn hiển thị Chờ xác nhận.
+- Trên web lọc đúng #1, kiểm tra hai dòng hàng và địa chỉ đã lưu khi đặt.
+- Từng bước chuyển Đã xác nhận, Đang giao, Hoàn thành trên web đều ghi người
+  thao tác và xuất hiện trong danh sách lẫn chi tiết đơn trên Android khi mở lại.
+- Trang chi tiết web trên viewport 390 px không tràn ngang ở mức trang.
+- Đăng xuất trên web và quay về trang đăng nhập thành công.

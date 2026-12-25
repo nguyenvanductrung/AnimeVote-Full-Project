@@ -1,0 +1,23 @@
+25/12/2026 — Android admin integration verification
+
+Backend
+- python -m unittest discover -s Server/tests -v — 21/21 passed.
+- python tools/check_project.py — 30 layouts, 225 unique IDs, no errors.
+- Android admin cases cover role and session isolation, legacy web-session migration,
+  logout and expiry, stale status updates, dashboard periods, and inclusive/exclusive
+  day boundaries in Asia/Ho_Chi_Minh.
+- :app:assembleDebug — standard debug APK built successfully.
+
+Pixel emulator E2E
+- Used a separate Android package and an isolated Flask API on port 5001 with a
+  temporary SQLite database. The test API process, package, and database were removed
+  after the test. The app's existing package and development API were not used.
+- Opened admin sign-in through the AnimeVote customer sign-in screen and logged in
+  with a test-only admin. The dashboard showed the seeded two-product order.
+- Searched for the order by ID and filtered the list by pending status.
+- Opened the order, reviewed line items and saved delivery address, then moved the
+  status pending → confirmed → shipping → completed with the in-app confirmation.
+- The order detail, dashboard, and isolated API agreed on completed status,
+  four history entries, the test admin actor, and 90,000 VND completed value.
+- Switched the dashboard to seven days and logged out to the admin sign-in screen.
+- Checked the dashboard and order screen layout against system bars on the emulator.

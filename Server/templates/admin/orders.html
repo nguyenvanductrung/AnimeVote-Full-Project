@@ -1,0 +1,61 @@
+{% extends 'admin/base.html' %}
+{% block title %}Đơn hàng{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>Đơn hàng</h1>
+    <p>{{ total }} đơn hàng{% if status and not error %} · {{ status_labels[status] }}{% endif %}</p>
+</header>
+
+<section class="panel" aria-label="Danh sách đơn hàng">
+    <form class="filters" method="get" action="{{ url_for('admin.orders') }}">
+        <div class="field">
+            <label for="order-search">Mã đơn</label>
+            <input id="order-search" name="q" type="text" inputmode="numeric" value="{{ query }}" maxlength="20" placeholder="Ví dụ 125">
+        </div>
+        <div class="field">
+            <label for="order-filter">Trạng thái</label>
+            <select id="order-filter" name="status">
+                <option value="">Tất cả</option>
+                {% for value, label in status_labels.items() %}
+                <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Lọc đơn</button>
+        {% if status or query %}<a class="clear-link" href="{{ url_for('admin.orders') }}">Xóa bộ lọc</a>{% endif %}
+    </form>
+
+    {% if error %}
+    <p class="notice error empty" role="alert">{{ error }}</p>
+    {% elif orders %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng đơn hàng">
+        <table>
+            <thead>
+                <tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Ngày đặt (UTC)</th><th scope="col">Trạng thái</th><th scope="col" class="numeric">Tổng tiền</th></tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <th scope="row"><a class="order-link" href="{{ url_for('admin.show_order', order_id=order.id) }}">#{{ order.id }}</a></th>
+                    <td>{{ order.customer }}</td>
+                    <td class="nowrap">{{ order.created_at }}</td>
+                    <td><span class="status {{ order.status }}">{{ status_labels[order.status] }}</span></td>
+                    <td class="numeric nowrap">{{ '{:,}'.format(order.total or 0).replace(',', '.') }} ₫</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">{% if query or status %}Không có đơn phù hợp với bộ lọc.{% else %}Chưa có đơn hàng.{% endif %}</p>
+    {% endif %}
+
+    {% if pages > 1 %}
+    <nav class="pagination" aria-label="Phân trang đơn hàng">
+        {% if page > 1 %}<a href="{{ url_for('admin.orders', q=query, status=status, page=page-1) }}">Trang trước</a>{% endif %}
+        <span>Trang {{ page }} / {{ pages }}</span>
+        {% if page < pages %}<a href="{{ url_for('admin.orders', q=query, status=status, page=page+1) }}">Trang sau</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

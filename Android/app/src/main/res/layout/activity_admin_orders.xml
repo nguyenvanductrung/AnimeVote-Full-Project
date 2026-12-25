@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/adminOrdersRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Đơn hàng" style="@style/AvTitle" />
+        <Button android:id="@+id/btnAdminRefreshOrders" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/AvSecondaryButton" android:text="Làm mới" android:contentDescription="Làm mới danh sách đơn hàng" />
+        <Button android:id="@+id/btnAdminLogout" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="6dp" style="@style/AvSecondaryButton" android:text="Thoát" android:contentDescription="Đăng xuất quản trị" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAdminOrdersSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="16dp"
+        android:text="Tìm đơn và theo dõi từng bước giao hàng"
+        style="@style/AvMuted" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp">
+        <EditText android:id="@+id/etAdminOrderSearch" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/AvInput" android:hint="Tìm theo mã đơn" android:inputType="text" android:imeOptions="actionSearch" android:maxLines="1" android:autofillHints="none" />
+        <Button android:id="@+id/btnAdminOrderSearch" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" style="@style/AvPrimaryButton" android:text="Tìm" />
+    </LinearLayout>
+
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:paddingStart="12dp" android:paddingTop="8dp" android:paddingEnd="12dp" android:contentDescription="Lọc đơn hàng theo trạng thái">
+        <LinearLayout android:id="@+id/adminOrderFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <ProgressBar android:id="@+id/pbAdminOrders" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:visibility="gone" />
+    <TextView android:id="@+id/tvAdminOrdersError" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/error" android:visibility="gone" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:id="@+id/adminOrderList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" />
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="4dp">
+        <Button android:id="@+id/btnAdminPreviousPage" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/AvSecondaryButton" android:text="Trước" />
+        <TextView android:id="@+id/tvAdminPage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" style="@style/AvMuted" android:text="Trang 1 / 1" />
+        <Button android:id="@+id/btnAdminNextPage" android:layout_width="wrap_content" android:layout_height="48dp" style="@style/AvSecondaryButton" android:text="Sau" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="8dp" android:paddingEnd="16dp" android:paddingBottom="8dp">
+        <Button android:id="@+id/btnAdminDashboardTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" style="@style/AvSecondaryButton" android:text="Tổng quan" />
+        <Button android:id="@+id/btnAdminOrdersTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:layout_weight="1" style="@style/AvPrimaryButton" android:text="Đơn hàng" />
+    </LinearLayout>
+</LinearLayout>

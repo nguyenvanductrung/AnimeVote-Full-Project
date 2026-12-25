@@ -6,6 +6,12 @@ import os
 import re
 from service import require, integer, rows, string
 
+ORDER_TRANSITIONS = {
+    'pending': ('confirmed', 'cancelled'),
+    'confirmed': ('shipping', 'cancelled'),
+    'shipping': ('completed',),
+}
+
 
 def idempotent(db, uid, operation, key, body, action):
     require(isinstance(key, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{16,128}', key)),
@@ -48,6 +54,21 @@ def order_detail(db, oid, uid=None):
     result['legacy_address'] = snapshot if result['address_snapshot'] is None else ''
     result['status_history'] = rows(db, 'SELECT status,created_at FROM order_status_history WHERE order_id=? ORDER BY id', (oid,))
     return result
+
+
+def change_order_status(db, oid, target, actor_id, expected_status=None):
+    db.execute('BEGIN IMMEDIATE')
+    admin = db.execute("SELECT 1 FROM users WHERE id=? AND role='admin'", (actor_id,)).fetchone()
+    require(admin is not None, 'Không có quyền quản trị', 403)
+    order = db.execute('SELECT status FROM orders WHERE id=?', (oid,)).fetchone()
+    require(order is not None, 'Không tìm thấy đơn hàng', 404)
+    current = order['status']
+    require(expected_status is None or current == expected_status,
+            'Đơn đã đổi trạng thái. Kiểm tra thông tin mới rồi thử lại.', 409)
+    require(target in ORDER_TRANSITIONS.get(current, ()), 'Chuyển trạng thái không hợp lệ', 409)
+    db.execute('UPDATE orders SET status=? WHERE id=?', (target, oid))
+    db.execute('INSERT INTO order_status_history(order_id,status,actor_user_id) VALUES(?,?,?)',
+               (oid, target, actor_id))
 
 
 def is_commerce(method, path):
@@ -113,19 +134,16 @@ def commerce(db, method, path, body, uid, key, admin_key):
         current = order_detail(db, oid, uid)['status']
         require(current in ('pending', 'confirmed'), 'Không thể hủy đơn ở trạng thái này', 409)
         db.execute("UPDATE orders SET status='cancelled' WHERE id=?", (oid,))
-        db.execute("INSERT INTO order_status_history(order_id,status) VALUES(?,'cancelled')", (oid,))
+        db.execute("INSERT INTO order_status_history(order_id,status,actor_user_id) VALUES(?,'cancelled',?)",
+                   (oid, uid))
         return order_detail(db, oid, uid), 200
     match = re.fullmatch(r'/api/admin/orders/(\d+)/status', path)
     if match and method == 'PUT':
         secret = os.environ.get('ANIMEVOTE_ADMIN_KEY', '')
-        require(bool(secret) and hmac.compare_digest(secret, admin_key), 'Không có quyền quản trị', 403)
+        require(bool(secret) and hmac.compare_digest(secret.encode(), admin_key.encode()),
+                'Không có quyền quản trị', 403)
         target = string(body, 'status')
-        db.execute('BEGIN IMMEDIATE')
         oid = int(match[1])
-        current = order_detail(db, oid)['status']
-        transitions = {'pending': ('confirmed','cancelled'), 'confirmed': ('shipping','cancelled'), 'shipping': ('completed',)}
-        require(target in transitions.get(current, ()), 'Chuyển trạng thái không hợp lệ', 409)
-        db.execute('UPDATE orders SET status=? WHERE id=?', (target, oid))
-        db.execute('INSERT INTO order_status_history(order_id,status) VALUES(?,?)', (oid, target))
+        change_order_status(db, oid, target, uid)
         return order_detail(db, oid), 200
     require(False, 'Không tìm thấy API', 404)

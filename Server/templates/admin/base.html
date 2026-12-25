@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Quản trị{% endblock %} · AnimeVote</title>
+    <link rel="stylesheet" href="{{ url_for('admin.static', filename='admin.css') }}">
+</head>
+<body class="{{ 'workspace' if g.operator else 'entry' }}">
+{% if g.operator %}
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('admin.orders') }}"><span aria-hidden="true">AV</span> AnimeVote</a>
+        <nav aria-label="Quản trị">
+            <a class="nav-current" href="{{ url_for('admin.orders') }}"
+               {% if request.endpoint == 'admin.orders' %}aria-current="page"{% endif %}>Đơn hàng</a>
+        </nav>
+        <div class="account">
+            <span>{{ g.operator['name'] }}</span>
+            <form method="post" action="{{ url_for('admin.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="logout" type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </aside>
+{% endif %}
+    <main id="main">
+        {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

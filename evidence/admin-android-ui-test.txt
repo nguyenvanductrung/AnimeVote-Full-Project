@@ -1,0 +1,33 @@
+Admin Android UI and sample-data verification
+Date: 2026-12-25
+Emulator: emulator-5554 (1080x2400)
+
+Build used for the isolated emulator run:
+  :app:assembleDebug -PverificationInstall -PapiUrl=http://10.0.2.2:5001/
+The default :app:assembleDebug build also succeeded and was installed as
+com.example.animevote with API_BASE_URL=http://10.0.2.2:5000/.
+
+Demo database:
+  Server/instance/animevote-demo.sqlite3
+  40 orders, 8 demo customers, 5 statuses, order items and status timelines.
+  Status counts after resetting the fixture: pending 8, confirmed 8, shipping 8,
+  completed 10, cancelled 6.
+
+Emulator flow:
+  Admin login succeeded against the demo database.
+  Today dashboard showed 2 orders; the 7-day dashboard showed 7 orders and
+  156,000 VND in completed order value.
+  Search by order ID returned one result; the pending shortcut returned 8 orders.
+  Order #8 opened with two product lines, delivery snapshot and status history.
+  Updating #8 from pending to confirmed succeeded and recorded Admin Demo.
+  The seed command was rerun after the update; all 40 orders and original status
+  counts were restored without duplicate rows.
+
+Automated verification:
+  python -m unittest discover -s Server/tests -v: 24/24 passed.
+  python tools/check_project.py: 30 layouts, 227 unique IDs, 0 errors.
+  git diff --check: passed.
+
+Screenshots captured from the emulator:
+  evidence/admin-android/dashboard.png
+  evidence/admin-android/orders.png

@@ -39,6 +39,9 @@ class TestService(unittest.TestCase):
         self.call('POST','auth/register',[],status=400); self.call('GET','no-such',status=404)
     def test_idempotency_cart_and_status(self):
         t=self.signup(); other=self.signup('b@example.test'); self.address(t)
+        operator=self.signup('admin@example.test')
+        with connection(self.db) as db:
+            db.execute("UPDATE users SET role='admin' WHERE email='admin@example.test'")
         products=self.call('GET','products')[:2]
         items=[{'product_id':p['id'],'quantity':2} for p in products]
         for item in items: self.call('PUT','cart',item,t)
@@ -57,11 +60,13 @@ class TestService(unittest.TestCase):
         old=os.environ.get('ANIMEVOTE_ADMIN_KEY')
         os.environ['ANIMEVOTE_ADMIN_KEY']='test-admin-secret'
         try:
-            self.call('PUT',f'admin/orders/{oid}/status',{'status':'completed'},t,409,admin='test-admin-secret')
-            self.call('PUT',f'admin/orders/{oid}/status',{'status':'confirmed'},t,admin='test-admin-secret')
-            self.call('PUT',f'admin/orders/{oid}/status',{'status':'shipping'},t,admin='test-admin-secret')
+            self.call('PUT',f'admin/orders/{oid}/status',{'status':'confirmed'},operator,403)
+            self.call('PUT',f'admin/orders/{oid}/status',{'status':'confirmed'},t,403,admin='test-admin-secret')
+            self.call('PUT',f'admin/orders/{oid}/status',{'status':'completed'},operator,409,admin='test-admin-secret')
+            self.call('PUT',f'admin/orders/{oid}/status',{'status':'confirmed'},operator,admin='test-admin-secret')
+            self.call('PUT',f'admin/orders/{oid}/status',{'status':'shipping'},operator,admin='test-admin-secret')
             self.call('POST',f'orders/{oid}/cancel',{},t,409)
-            result=self.call('PUT',f'admin/orders/{oid}/status',{'status':'completed'},t,admin='test-admin-secret')
+            result=self.call('PUT',f'admin/orders/{oid}/status',{'status':'completed'},operator,admin='test-admin-secret')
             self.assertEqual([h['status'] for h in result['status_history']],['pending','confirmed','shipping','completed'])
         finally:
             if old is None: os.environ.pop('ANIMEVOTE_ADMIN_KEY',None)

@@ -29,6 +29,9 @@ def dispatch(method,path,body=None,token='',db_path=DB,idempotency_key='',admin_
     try:
         if method in ('POST','PUT'): require(isinstance(body,dict),'Body phải là JSON object')
         b=body or {}; key=(method,path)
+        if path.startswith('/api/admin/v1/'):
+            from admin_api import dispatch_admin
+            return dispatch_admin(method,path,b,token,db_path)
         with connection(db_path) as db:
             if key==('GET','/api/health'): return {'status':'ok'},200
             if key==('POST','/api/auth/register'):
@@ -61,7 +64,11 @@ def dispatch(method,path,body=None,token='',db_path=DB,idempotency_key='',admin_
                 db.execute('DELETE FROM sessions WHERE token_hash=?',(token_hash(token),)); return {'message':'Đã đăng xuất'},200
             if key==('POST','/api/auth/password'):
                 old=password(b,'current_password'); new=password(b,'new_password'); u=db.execute('SELECT password_hash FROM users WHERE id=?',(uid,)).fetchone()
-                require(check_password(old,u[0]),'Mật khẩu hiện tại không đúng',403); db.execute('UPDATE users SET password_hash=? WHERE id=?',(hash_password(new),uid)); db.execute('DELETE FROM sessions WHERE user_id=? AND token_hash<>?',(uid,token_hash(token))); return {'message':'Đã đổi mật khẩu'},200
+                require(check_password(old,u[0]),'Mật khẩu hiện tại không đúng',403)
+                db.execute('UPDATE users SET password_hash=? WHERE id=?',(hash_password(new),uid))
+                db.execute('DELETE FROM sessions WHERE user_id=? AND token_hash<>?',(uid,token_hash(token)))
+                db.execute('DELETE FROM admin_sessions WHERE user_id=?',(uid,))
+                return {'message':'Đã đổi mật khẩu'},200
             if key==('GET','/api/profile'): return public_user(db,uid),200
             if key==('PUT','/api/profile'):
                 u=public_user(db,uid); name=string(b,'name',100); phone=string(b,'phone',30,True); avatar=b.get('avatar',u['avatar']); require(isinstance(avatar,str) and len(avatar)<=400000,'Ảnh quá lớn');
