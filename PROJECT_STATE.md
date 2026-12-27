@@ -1,5 +1,10 @@
 # Trạng thái dự án
 
+## README hướng dẫn chạy demo
+
+- Đưa lệnh khởi động, bảng đăng nhập khách và quản trị, cùng kịch bản bình chọn → đặt hàng → xác nhận đơn vào README chính. Bảng đăng nhập chỉ rõ trường lấy mật khẩu trên máy và có bộ ví dụ tự đặt khi cài mới.
+- Đã chạy đoạn tạo mật khẩu mẫu trên SQLite mới. Tài khoản khách đọc được giỏ 85.000 đ, quản trị đăng nhập được qua API Android và biểu mẫu web. Các liên kết tài liệu trong README đều có đích trong repo.
+
 ## Phân trang bảng xếp hạng bình chọn
 
 - Mỗi trang hiển thị tối đa 5 anime. Nút Trước và Sau nằm ngay dưới tổng phiếu. Thứ hạng và tỷ lệ bình chọn tiếp tục tính trên toàn bộ bảng. Tải lại giữ trang hiện tại nếu trang đó vẫn tồn tại.
