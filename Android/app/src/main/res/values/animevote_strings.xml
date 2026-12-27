@@ -103,4 +103,7 @@
     <string name="av_text_101">Số lượng</string>
     <string name="av_text_102">Nhập số lượng</string>
     <string name="av_text_103">Xác nhận</string>
+    <string name="vote_page_previous">Trước</string>
+    <string name="vote_page_next">Sau</string>
+    <string name="vote_page_indicator">Trang %1$d / %2$d</string>
 </resources>

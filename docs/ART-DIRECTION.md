@@ -8,6 +8,8 @@ Tạo bằng công cụ ImageGen tích hợp, sau đó cắt và nén WebP bằn
 
 - `editorial_rooftop.webp` — banner và đăng nhập.
 - `editorial_cover_0.webp` đến `editorial_cover_5.webp` — minh họa khám phá và xem trước.
+- `editorial_cover_btl_0.webp` — minh họa bìa nhân vật hư cấu tại đền phủ sắc tím và hồng, dùng cho anime ID 7.
+- `editorial_cover_btl_1.webp` — minh họa bìa nhà thám hiểm hư cấu trên mái nhà nhìn ra thành phố ven biển lúc hoàng hôn, dùng cho anime ID 8.
 - `merch_studio_0.webp` đến `merch_studio_3.webp` — minh họa sticker và móc khóa.
 
 Các ảnh là minh họa hư cấu, chưa đại diện chính xác cho từng anime hay sản phẩm trong catalog.

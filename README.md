@@ -90,21 +90,20 @@ Dự án dùng Kotlin, XML, RecyclerView, Retrofit/Gson, Coroutines và AndroidX
 4. Giải nén ZIP vào `C:\Projects\AnimeVote` hoặc đường dẫn tương tự (không làm việc ngay trong ZIP/Drive đồng bộ).
 
 ## 2. Khởi động backend
-Mở PowerShell tại thư mục gốc dự án:
+Mở PowerShell tại thư mục gốc dự án. Nếu chưa cài các gói Python, chuẩn bị môi trường một lần:
 ```powershell
-cd Server
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m flask --app app run --host 0.0.0.0 --port 5000
+py -3 -m venv .\Server\.venv
+.\Server\.venv\Scripts\python.exe -m pip install -r .\Server\requirements.txt
 ```
-Hoặc chạy `powershell -ExecutionPolicy Bypass -File .\start.ps1` trong Server. Giữ terminal chạy. Không bật debug khi dùng LAN. SQLite được tạo tự động tại `Server/instance/anime_shop.db`.
-Mở PowerShell thứ hai:
+
+Khởi động demo mặc định, sau đó nhấn **Run** trong Android Studio:
+
 ```powershell
-Invoke-RestMethod http://127.0.0.1:5000/api/health
-(Invoke-RestMethod http://127.0.0.1:5000/api/anime).Count
-(Invoke-RestMethod http://127.0.0.1:5000/api/products).Count
+powershell -ExecutionPolicy Bypass -File .\Server\start.ps1
+Invoke-RestMethod http://127.0.0.1:5058/api/health
 ```
-Kỳ vọng `status=ok`, 25 và 65. Nếu Flask báo cổng bị chiếm, đổi port và sửa apiUrl tương ứng. Không xóa DB nếu muốn giữ dữ liệu.
+
+Lệnh dùng SQLite demo và giữ dữ liệu giữa các lần chạy. Xem [tài khoản mặc định](evidence/demo-btl/README.md). Để mở backend chính dùng `Server/instance/anime_shop.db`, chạy `start.ps1 -Main` và build Android với `-PapiUrl=http://10.0.2.2:5000/`.
 
 ## 3. Build Android
 Mở PowerShell thứ hai, vào `Android` từ gốc dự án:
@@ -121,12 +120,22 @@ APK dự kiến `Android/app/build/outputs/apk/debug/app-debug.apk` sau khi buil
 ## 4. Điện thoại thật
 Cùng Wi-Fi với máy tính, chạy `ipconfig` tìm IPv4 của adapter đang dùng. Ví dụ `192.168.1.20`. Trong `Android/gradle.properties` thêm:
 ```
-apiUrl=http://192.168.1.20:5000/
+apiUrl=http://192.168.1.20:5058/
 ```
-Đổi IP đúng, có dấu `/` cuối. Sync/rebuild app. Bật Developer Options, USB debugging, cắm USB và cho phép debug. Nếu máy không vào được API, kiểm tra Firewall (chỉ mở TCP 5000 trên mạng riêng), cùng Wi-Fi và thử URL `http://IP:5000/api/health` trên trình duyệt điện thoại. Emulator dùng mặc định `10.0.2.2` chứ không phải localhost. Điện thoại thật dùng IP LAN. Khi quay lại emulator, xóa dòng apiUrl.
+Đổi IP đúng, có dấu `/` cuối. Sync/rebuild app. Bật Developer Options, USB debugging, cắm USB và cho phép debug. Nếu máy không vào được API, kiểm tra kết nối Wi-Fi và quyền truy cập cổng TCP 5058 trên mạng riêng. Thử `http://IP:5058/api/health` trên điện thoại. Khi quay lại emulator, xóa dòng `apiUrl` để dùng `http://10.0.2.2:5058/`.
 
 ## 5. Thao tác demo
 Đăng ký tài khoản thử, đăng nhập và chọn anime để bình chọn. Trong Cửa hàng, thêm nhiều sản phẩm vào giỏ, điều chỉnh số lượng, lưu địa chỉ rồi kiểm tra và xác nhận đơn. Mở Đơn hàng để xem chi tiết hoặc hủy khi còn hợp lệ. Dùng tài khoản thứ hai để kiểm tra phân quyền và bảng xếp hạng chung.
+
+### Bộ dữ liệu demo bảo vệ bài tập lớn
+
+Bộ demo bảo vệ dùng SQLite riêng ở `Server/instance/animevote-btl-demo.sqlite3`, cổng `5058` và bản Android cài song song. Mở PowerShell tại thư mục gốc, rồi chạy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Server\run_btl_demo.ps1 -BuildAndInstall
+```
+
+Lệnh seed **180 phiếu, 40 đơn đủ 5 trạng thái, 8 khách hàng và giỏ mẫu 85.000 đ**, chạy Flask và cài bản verification lên emulator. Emulator dùng API `http://10.0.2.2:5058/`. Xem [hướng dẫn tài khoản và demo](evidence/demo-btl/README.md) và [kế hoạch dữ liệu](docs/KE-HOACH-DU-LIEU-DEMO-BTL.md).
 
 ## 6. Kiểm thử và DB
 Từ thư mục gốc:

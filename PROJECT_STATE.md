@@ -1,5 +1,40 @@
 # Trạng thái dự án
 
+## Phân trang bảng xếp hạng bình chọn
+
+- Mỗi trang hiển thị tối đa 5 anime. Nút Trước và Sau nằm ngay dưới tổng phiếu. Thứ hạng và tỷ lệ bình chọn tiếp tục tính trên toàn bộ bảng. Tải lại giữ trang hiện tại nếu trang đó vẫn tồn tại.
+- Đã build và cài bản verification trên Pixel 6 `emulator-5554`. Đối chiếu 5 trang với API, đủ 25 anime và đúng thứ hạng đồng hạng qua ranh giới trang. Nút Trước và Sau vô hiệu ở hai đầu. Nút Tải lại giữ trang 4 và anime đang chọn vẫn là Naruto.
+
+## Cuộn bảng xếp hạng bình chọn
+
+- Màn Bình chọn dùng một vùng cuộn cho form và toàn bộ bảng xếp hạng. Giữ ID của các thành phần và khôi phục vị trí cuộn sau khi tải kết quả nếu Activity được tạo lại.
+- Đã build và cài bản verification lên Pixel 6 `emulator-5554`. Với Naruto đang được chọn, thao tác vuốt qua đủ 25 anime đến One-Punch Man. Vuốt ngược vẫn thấy Naruto đã chọn, nút Bình chọn bật và tổng 181 phiếu.
+
+## Tài khoản mặc định khi chạy demo
+
+- `Server/start.ps1` khởi động backend BTL ở `5058`. Android debug mặc định kết nối `http://10.0.2.2:5058/`. Dùng `start.ps1 -Main` cho backend chính ở `5000`.
+- Lần đầu tạo sẵn `admin-preview@example.test` và `customer-1@example.test`. Trên DB BTL đã có, hai tài khoản được chuyển email và cập nhật mật khẩu theo yêu cầu, giữ ID và dữ liệu đã phát sinh. Cả hai API đăng nhập trả `200`. Tài khoản khách vẫn xem được đơn #41 đã xác nhận. [Thông tin đăng nhập](evidence/demo-btl/README.md)
+- Đã thử khởi động với DB hiện có và đăng nhập trên DB tạo mới. Gradle `:app:generateDebugBuildConfig` thành công và sinh đúng URL cổng `5058`.
+- Mật khẩu demo nằm trong `Server/instance/animevote-btl-logins.json`. Các giá trị đã cài trên máy hiện tại được giữ trong file cục bộ. Máy mới tạo mật khẩu riêng ở lần khởi động đầu tiên.
+
+## Kế hoạch dữ liệu demo bảo vệ AnimeVote
+
+- Lập [kế hoạch dữ liệu demo bài tập lớn](docs/KE-HOACH-DU-LIEU-DEMO-BTL.md) cho 180 phiếu, giỏ hai sản phẩm và 40 đơn đủ 5 trạng thái trên SQLite BTL riêng. Seed lặp lại được, có lịch sử trạng thái và dashboard theo kỳ. Database đích bị khóa rõ trong `Server/demo_btl.py`.
+- Seeded backend BTL trên port `5058`, build Android song song package `com.example.animevote.verification`, rồi chạy đủ luồng trên emulator Pixel 6 `emulator-5554`. Tab bình chọn tự tải dữ liệu khi mở. Đã thêm hai bìa WebP gốc vào APK, ánh xạ cho anime ID 7 và 8.
+- Nghiệm thu thực tế: đăng nhập khách; bình chọn Attack on Titan làm tổng tăng **180 → 181** và anime tăng **22 → 23**; checkout hai dòng hàng **85.000 đ** tạo đơn **#41** chờ xác nhận; admin xác nhận qua UI; khách đăng nhập lại thấy đơn #41 **Đã xác nhận**. API ghi phiếu/đơn trả `201`, cập nhật trạng thái admin trả `200`; SQLite lưu `confirmed` và lịch sử đầy đủ.
+- Sau lượt nghiệm thu, DB demo hiện có **181 phiếu**, **41 đơn** và đơn #41 đã xác nhận. Chạy lại [lệnh demo](evidence/demo-btl/README.md) sẽ seed lại dữ liệu ban đầu 180 phiếu/40 đơn để diễn tập. Kế hoạch chi tiết và ảnh nằm tại `docs/KE-HOACH-DU-LIEU-DEMO-BTL.md` và `Android/app/src/main/res/drawable-nodpi/`.
+
+## Đăng nhập bản demo preview
+
+- Mở lại backend preview cục bộ ở cổng 5057 với cơ sở dữ liệu mẫu sẵn có. Hai tài khoản demo khách và quản trị đăng nhập thành công qua API. Giữ backend chính ở cổng 5000.
+- Build bản **AnimeVote Preview** với package `com.example.animevote.preview` và URL `http://10.0.2.2:5057/` trong thư mục runtime riêng. Đã cài song song và kiểm tra trên `emulator-5554`. Đăng nhập quản trị và tải dashboard trả HTTP 200. Tài khoản có sẵn được giữ nguyên.
+
+## Tài liệu ôn bảo vệ bài tập lớn
+
+- Vẽ sơ đồ kiến trúc theo mã nguồn hiện tại, gồm Android, web quản trị, các đường dẫn Flask và SQLite phía máy chủ. Đối chiếu manifest, Retrofit, Blueprint và schema. Bản xem trong cuộc trò chuyện đã được kiểm tra ở chiều rộng 320 và 736 px, giao diện sáng và tối.
+- Thêm [tài liệu ôn AnimeVote](docs/ON-THI-BTL-ANIMEVOTE.md) đối chiếu nguồn HaUI, mã Android, API và SQLite. Tài liệu có 25 câu luyện vấn đáp và kịch bản demo. Chưa xác minh được yêu cầu chấm riêng của lớp.
+- Chạy lại `python -B -m unittest discover -s Server/tests -v` đạt 24/24. `python -B tools/check_project.py` trả 30 layout, 227 ID, 0 lỗi. API cục bộ port 5000 trả health OK, 25 anime và 65 sản phẩm. Bằng chứng emulator dùng các ảnh và biên bản nghiệm thu có sẵn.
+
 ## Admin Android — nâng cấp UI/UX và dữ liệu demo — 25/12/2026
 
 - Màn đăng nhập có nhóm trường rõ ràng và nút hiện/ẩn mật khẩu. Dashboard có

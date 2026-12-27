@@ -5,7 +5,13 @@ android {
     defaultConfig { applicationId = "com.example.animevote"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "1.0" }
     buildFeatures { buildConfig = true; viewBinding = true }
     buildTypes {
-        debug { if (providers.gradleProperty("verificationInstall").isPresent) applicationIdSuffix = ".verification"; buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("apiUrl").orElse("http://10.0.2.2:5000/").get()}\"") }
+        debug {
+            if (providers.gradleProperty("verificationInstall").isPresent) {
+                applicationIdSuffix = ".verification"
+            }
+            val apiUrl = providers.gradleProperty("apiUrl").orElse("http://10.0.2.2:5058/")
+            buildConfigField("String", "API_BASE_URL", "\"${apiUrl.get()}\"")
+        }
         release { buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("releaseApiUrl").orElse("https://example.invalid/").get()}\"") }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

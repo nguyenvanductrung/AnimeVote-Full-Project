@@ -1,6 +1,6 @@
 # Hợp đồng API
 
-Debug dùng `http://10.0.2.2:5000/`. JSON UTF-8. API riêng tư yêu cầu
+Debug dùng `http://10.0.2.2:5058/` với backend demo mặc định. JSON UTF-8. API riêng tư yêu cầu
 `Authorization: Bearer TOKEN`. Phiên hết hạn sau 7 ngày. Lỗi trả
 `{"message":"..."}` cùng mã HTTP.
 

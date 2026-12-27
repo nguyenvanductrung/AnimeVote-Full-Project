@@ -51,7 +51,7 @@ Tài liệu ID ban đầu được giữ để đối chiếu. Giao diện hiệ
 - `view_bottom_navigation.xml`: `llBottomNavigation`, `btnNavHome`, `btnNavVote`, `btnNavShop`, `btnNavSettings`
 - `activity_main.xml`: `main`, `flContainer`
 - `fragment_home.xml`: `homeRoot`, `tvAppName`, `btnMenu`, `tvGreeting`, `llHomeBanner`, `btnGoVote`, `btnHomeVote`, `btnHomeShop`, `rvFeaturedAnime`
-- `fragment_vote.xml`: `voteRoot`, `tvVoteTitle`, `spAnime`, `btnVote`, `pbVote`, `btnRefresh`, `tvResults`, `rvVoteResults`
+- `fragment_vote.xml`: `voteRoot`, `tvVoteTitle`, `spAnime`, `btnVote`, `pbVote`, `btnRefresh`, `tvResults`, `rvVoteResults`, `voteResultsHeader`, `votePagination`, `btnVotePreviousPage`, `tvVotePage`, `btnVoteNextPage`
 - `fragment_shop_empty.xml`: `shopEmptyRoot`, `tvShopTitle`, `imgEmpty`, `tvEmptyTitle`, `tvEmptyMessage`, `btnBrowseProducts`, `btnMyOrders`
 - `fragment_shop.xml`: `shopRoot`, `tvShopTitle`, `edtSearchProduct`, `btnFilterAll`, `btnFilterSticker`, `btnFilterKeychain`, `pbProducts`, `rvProducts`, `btnMyOrders`
 - `activity_order_success.xml`: `orderSuccessRoot`, `imgSuccess`, `tvSuccessTitle`, `tvSuccessMessage`, `btnViewOrders`, `btnContinueShopping`

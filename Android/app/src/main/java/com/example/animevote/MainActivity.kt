@@ -2,6 +2,7 @@ package com.example.animevote
 import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
+import androidx.core.view.doOnNextLayout
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -62,6 +63,8 @@ class MainActivity: ComponentActivity() {
     private var selectedOrderId:Long = 0
     private var ordersOrigin="settings"
     private val restoreScroll = mutableMapOf<Int,Int>()
+    private var restoreVoteScrollY: Int? = null
+    private var votePage = 0
     private val restoreFields = mutableMapOf<Int,String>()
     private val scope = CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     private var generation = 0
@@ -88,7 +91,9 @@ class MainActivity: ComponentActivity() {
                 val q = JsonParser.parseString(stateModel.read("quantities","{}")).asJsonObject
                 q.entrySet().forEach { shopQuantities[it.key.toLong()] = it.value.asInt }
             }
-            listOf(R.id.rvProducts,R.id.rvVoteResults,R.id.rvOrders,R.id.rvFeaturedAnime,R.id.rvVoteHistory).forEach {
+            restoreVoteScrollY = stateModel.read("voteScrollY").toIntOrNull()
+            votePage = stateModel.read("votePage").toIntOrNull() ?: 0
+            listOf(R.id.rvProducts,R.id.rvOrders,R.id.rvFeaturedAnime,R.id.rvVoteHistory).forEach {
                 stateModel.read("scroll$it").toIntOrNull()?.let { pos -> restoreScroll[it] = pos }
             }
             listOf(R.id.edtSearchProduct,R.id.edtSearchAnime,R.id.edtFullName,R.id.edtPhone,
@@ -115,7 +120,9 @@ class MainActivity: ComponentActivity() {
         stateModel.save("quantities",JsonObject().apply { shopQuantities.forEach { (id,q) -> addProperty(id.toString(),q) } }.toString())
         val selected = if (screen == "vote") findViewById<Spinner>(R.id.spAnime)?.selectedItemPosition else null
         stateModel.save("anime",(if (selected != null) currentAnimeId else pendingAnimeId)?.toString() ?: "")
-        listOf(R.id.rvProducts,R.id.rvVoteResults,R.id.rvOrders,R.id.rvFeaturedAnime,R.id.rvVoteHistory).forEach { id ->
+        stateModel.save("voteScrollY", findViewById<ScrollView>(R.id.voteRoot)?.scrollY?.toString() ?: "")
+        stateModel.save("votePage", votePage.toString())
+        listOf(R.id.rvProducts,R.id.rvOrders,R.id.rvFeaturedAnime,R.id.rvVoteHistory).forEach { id ->
             val lm = findViewById<RecyclerView>(id)?.layoutManager as? LinearLayoutManager
             stateModel.save("scroll$id", (lm?.findFirstVisibleItemPosition() ?: 0).coerceAtLeast(0).toString())
         }
@@ -290,6 +297,14 @@ class MainActivity: ComponentActivity() {
     private fun vote(){
         val spinner=findViewById<Spinner>(R.id.spAnime)
         val search=findViewById<EditText>(R.id.edtSearchAnime)
+        val scroll = findViewById<ScrollView>(R.id.voteRoot)
+        val resultsContainer = findViewById<LinearLayout>(R.id.rvVoteResults)
+        val resultsHeader = view(R.id.voteResultsHeader)
+        val previousPage = view(R.id.btnVotePreviousPage)
+        val nextPage = view(R.id.btnVoteNextPage)
+        val pageSize = 5
+        var entries = emptyList<VoteResult>()
+        scroll.isSaveEnabled = false
         spinner.isSaveEnabled=false
         search.isSaveEnabled=false
         var anime=emptyList<JsonObject>()
@@ -322,33 +337,62 @@ class MainActivity: ComponentActivity() {
         }
         search.addTextChangedListener(watcher { updateChoices() })
         request("GET","api/anime",busy=R.id.pbVote){r->anime=r.objects();updateChoices()}
+        fun renderResultsPage() {
+            val pageCount = ((entries.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+            votePage = votePage.coerceIn(0, pageCount - 1)
+            visible(R.id.votePagination, pageCount > 1)
+            text(R.id.tvVotePage, getString(R.string.vote_page_indicator, votePage + 1, pageCount))
+            previousPage.isEnabled = votePage > 0
+            nextPage.isEnabled = votePage < pageCount - 1
+            previousPage.alpha = if (previousPage.isEnabled) 1f else 0.5f
+            nextPage.alpha = if (nextPage.isEnabled) 1f else 0.5f
+
+            val total = entries.sumOf { it.vote_count }
+            text(R.id.tvResults, if (entries.isEmpty()) getString(R.string.av_text_050) else "Tổng số phiếu: $total")
+            resultsContainer.removeAllViews()
+            entries.drop(votePage * pageSize).take(pageSize).forEach { item ->
+                val count = item.vote_count
+                val rank = 1 + entries.count { it.vote_count > count }
+                val row = layoutInflater.inflate(R.layout.item_vote_result, resultsContainer, false)
+                row.findViewById<View>(R.id.tvRank).setBackgroundResource(when (rank) {
+                    1 -> R.drawable.bg_rank_gold
+                    2 -> R.drawable.bg_rank_silver
+                    3 -> R.drawable.bg_rank_bronze
+                    else -> R.drawable.bg_primary_soft
+                })
+                label(row, R.id.tvRank, "#$rank")
+                label(row, R.id.tvAnimeName, item.title)
+                label(row, R.id.tvVoteCount, "$count phiếu")
+                row.findViewById<ProgressBar>(R.id.pbVotePercent).progress =
+                    if (total == 0L) 0 else (count * 100 / total).toInt()
+                resultsContainer.addView(row)
+            }
+        }
+        fun movePage(step: Int) {
+            votePage += step
+            renderResultsPage()
+            scroll.doOnNextLayout { scroll.smoothScrollTo(0, resultsHeader.top) }
+        }
+        previousPage.setOnClickListener { movePage(-1) }
+        nextPage.setOnClickListener { movePage(1) }
         fun refresh() { voteModel.load(token,::errorMessage) }
         screenJob=lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 voteModel.state.collect { state ->
-                if(state is UiState.Error) { toast(state.message); return@collect }
-                val results=(state as? UiState.Success)?.data ?: return@collect
-                val a=repository.gson.toJsonTree(results).objects()
-                val total=a.sumOf { it.num("vote_count") }
-                text(R.id.tvResults,"Tổng số phiếu: $total")
-                val ranked=a.map { item -> item.deepCopy().apply {
-                    addProperty("_total",total)
-                    addProperty("_rank",1+a.count { it.num("vote_count") > item.num("vote_count") })
-                } }
-                list(R.id.rvVoteResults,R.layout.item_vote_result,ranked) { v,o ->
-                    val rank=o.num("_rank").toInt()
-                    v.findViewById<View>(R.id.tvRank).setBackgroundResource(when(rank) {
-                        1 -> R.drawable.bg_rank_gold
-                        2 -> R.drawable.bg_rank_silver
-                        3 -> R.drawable.bg_rank_bronze
-                        else -> R.drawable.bg_primary_soft
-                    })
-                    label(v,R.id.tvRank,"#$rank")
-                    label(v,R.id.tvAnimeName,o.str("title"))
-                    label(v,R.id.tvVoteCount,"${o.num("vote_count")} phiếu")
-                    v.findViewById<ProgressBar>(R.id.pbVotePercent).progress =
-                        if(total==0L) 0 else (o.num("vote_count")*100/total).toInt()
-                }
+                    entries = when (state) {
+                        is UiState.Success -> state.data
+                        UiState.Empty -> emptyList()
+                        is UiState.Error -> {
+                            toast(state.message)
+                            return@collect
+                        }
+                        UiState.Loading -> return@collect
+                    }
+                    renderResultsPage()
+                    restoreVoteScrollY?.let { y ->
+                        restoreVoteScrollY = null
+                        scroll.doOnNextLayout { scroll.scrollTo(0, y) }
+                    }
                 }
             }
         }
@@ -356,6 +400,7 @@ class MainActivity: ComponentActivity() {
             request("POST","api/votes",body,R.id.pbVote,R.id.btnVote){toast("Đã ghi nhận phiếu");confirmVoteMotion();refresh()}
         }
         click(R.id.btnRefresh) { refresh() }
+        refresh()
         click(R.id.btnVote) {
             val pending=repository.pending(token,"api/votes")
             if(pending!=null) { confirmPendingVote(pending) { sendVote(pending) }; return@click }
@@ -671,6 +716,10 @@ class MainActivity: ComponentActivity() {
     private fun label(v:View,id:Int,s:String){v.findViewById<TextView>(id).text=s}
     private fun watcher(f:()->Unit)=object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int){};override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int){f()};override fun afterTextChanged(s:Editable?){} }
     private fun cover(id:Long):Int {
+        when (id) {
+            7L -> return R.drawable.editorial_cover_btl_0
+            8L -> return R.drawable.editorial_cover_btl_1
+        }
         val covers = intArrayOf(R.drawable.editorial_cover_0, R.drawable.editorial_cover_1,
             R.drawable.editorial_cover_2, R.drawable.editorial_cover_3,
             R.drawable.editorial_cover_4, R.drawable.editorial_cover_5)
